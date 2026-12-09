@@ -14,7 +14,7 @@ a.d{display:inline-block;margin:4px 8px 4px 0;color:#2457d6;font-weight:600}</st
 <div id="pt" hidden><p class="m">Gõ hoặc dán đề theo mẫu ngắn: mỗi câu gồm <b>Câu n.</b>, các phương án, dòng <b>Đáp án:</b> và dòng <b>Giải thích:</b>. Viết chỉ số dưới/trên bằng <code>CO_{2}</code>, <code>x^{2}</code>.</p>
 <button class="b g" id="s1">Chèn mẫu Tốt nghiệp</button><button class="b g" id="s2">Chèn mẫu VSAT</button><textarea id="tx" placeholder="KIỂU: TOT NGHIEP&#10;TÊN ĐỀ: ...&#10;THỜI GIAN: 50&#10;&#10;# PHẦN I – TRẮC NGHIỆM&#10;Câu 1. ...&#10;A. ...&#10;Đáp án: B"></textarea><br><button class="b" id="ta">➕ Thêm đề này vào danh sách</button></div>
 <div id="pm" hidden><p class="m">Tải về, thay nội dung mẫu bằng đề của thầy rồi nạp lại ở thẻ “Từ file Word”.</p>
-<a class="d" href="MAU/MAU_DE_TOT_NGHIEP.docx">📄 Mẫu đề Tốt nghiệp (kiểu 1)</a><a class="d" href="MAU/MAU_DE_TOT_NGHIEP_KIEU_2.docx">📄 Mẫu đề Tốt nghiệp (kiểu 2)</a><a class="d" href="MAU/MAU_DE_VSAT.docx">📄 Mẫu đề VSAT (kiểu 1)</a><a class="d" href="MAU/MAU_DE_VSAT_KIEU_2.docx">📄 Mẫu đề VSAT (kiểu 2)</a><a class="d" href="MAU/MAU_NHAP_NHANH_TOT_NGHIEP.txt">📝 Mẫu nhập nhanh Tốt nghiệp (.txt)</a><a class="d" href="MAU/MAU_NHAP_NHANH_VSAT.txt">📝 Mẫu nhập nhanh VSAT (.txt)</a></div>
+<a class="d" href="MAU/MAU_DE_TOT_NGHIEP.docx">📄 Mẫu đề Tốt nghiệp (kiểu 1)</a><a class="d" href="MAU/MAU_DE_TOT_NGHIEP_KIEU_2.docx">📄 Mẫu đề Tốt nghiệp (kiểu 2)</a><a class="d" href="MAU/MAU_DE_VSAT.docx">📄 Mẫu đề VSAT (kiểu 1)</a><a class="d" href="MAU/MAU_DE_VSAT_KIEU_2.docx">📄 Mẫu đề VSAT (kiểu 2)</a><a class="d" href="MAU/MAU_DE_VSAT_BAI_DOC.docx">📄 Mẫu đề có bài đọc (câu chùm)</a><a class="d" href="MAU/MAU_NHAP_NHANH_TOT_NGHIEP.txt">📝 Mẫu nhập nhanh Tốt nghiệp (.txt)</a><a class="d" href="MAU/MAU_NHAP_NHANH_VSAT.txt">📝 Mẫu nhập nhanh VSAT (.txt)</a></div>
 <div id="msg"></div></div>
 <div class="c"><h2>Bước 3: Kiểm tra danh sách (<span id="n">0</span> đề)</h2><div id="ls"><p class="m">Chưa có đề nào.</p></div><p class="m">Mẹo: đề VSAT nên có chữ “ĐỀ SỐ n” trong tên để thẻ đề hiện đúng số.</p>
 <button class="b" id="dl">⬇ Bước 4: Tải exams.json</button></div></main>
@@ -26,14 +26,17 @@ function parseExam(html){
  const strip=(el,re)=>{let m=el.textContent.match(re);if(!m)return el;let rem=m[0].length;
   const w=doc.createTreeWalker(el,4);let n;while(rem>0&&(n=w.nextNode())){const k=Math.min(rem,n.nodeValue.length);n.nodeValue=n.nodeValue.slice(k);rem-=k;}return el;};
  let split=els.findIndex(e=>/PHẦN\s*2/i.test(txt(e)));if(split<0)split=els.length;
- const qs=[];let type=null,cur=null,title='';
+ const qs=[];let type=null,cur=null,title='',grp=null;const passages=[];
  for(const e of els.slice(0,split)){
   const t=txt(e);
   if(!qs.length&&!title&&/ĐỀ SỐ|BÀI THI/i.test(t)){const m=t.match(/(ĐỀ SỐ\s*\d+)/i);const s=t.match(/BÀI THI:\s*([^(]+)/i);title=[m&&m[1],s&&s[1].trim()].filter(Boolean).join(' – ');}
   const sec=t.match(/^(PHẦN\s+)?[IVX]+\.\s/i);
-  if(e.tagName==='P'&&sec){if(/đúng\s*(hoặc|\/)\s*sai/i.test(t))type='tf';else if(/ghép|nối/i.test(t))type='match';else if(/trả lời ngắn|ghi câu trả lời/i.test(t))type='short';else type='mc';cur=null;continue;}
+  if(e.tagName==='P'&&sec){if(/đúng\s*(hoặc|\/)\s*sai/i.test(t))type='tf';else if(/ghép|nối/i.test(t))type='match';else if(/trả lời ngắn|ghi câu trả lời/i.test(t))type='short';else type='mc';cur=null;grp=null;continue;}
+  const pr=e.tagName==='P'&&!/^\s*Câu\s*\d/.test(e.textContent)&&passRange(t);
+  if(pr){grp={from:pr[0],to:pr[1],parts:[e.outerHTML],id:passages.length};passages.push(grp);cur=null;continue;}
+  if(!cur&&grp&&!(e.tagName==='P'&&/^\s*Câu\s*\d/.test(e.textContent))){if(t||e.querySelector('img'))grp.parts.push(e.outerHTML);continue;}
   const m=e.textContent.match(/^\s*Câu\s*(\d+)\s*[:.]?\s*/);
-  if(e.tagName==='P'&&m){cur={n:+m[1],type,stem:[],items:[],opts:[],left:[],right:[]};qs.push(cur);strip(e,/^\s*Câu\s*\d+\s*[:.]?\s*/);if(txt(e))cur.stem.push(e.outerHTML);continue;}
+  if(e.tagName==='P'&&m){cur={n:+m[1],type,stem:[],items:[],opts:[],left:[],right:[]};qs.push(cur);if(grp){if(grp.to!=null&&+m[1]>grp.to)grp=null;else if(grp.from==null||+m[1]>=grp.from)cur.pid=grp.id}strip(e,/^\s*Câu\s*\d+\s*[:.]?\s*/);if(txt(e))cur.stem.push(e.outerHTML);continue;}
   if(!cur||/^(Trả lời:|[-–\s]*HẾT)/.test(t))continue;
   if(e.tagName==='TABLE'){
    const rows=[...e.rows].map(r=>[...r.cells]);const h=txt(rows[0][0]);
@@ -59,7 +62,7 @@ function parseExam(html){
   if(q.type==='mc'&&q.opts.length<2)warn.push('Câu '+q.n+': chưa nhận diện đủ phương án A–D');
   if(q.type==='tf'&&q.items.length<1)warn.push('Câu '+q.n+': không có mệnh đề');
   if(q.type==='mc')q.ans=(q.ans||'').trim()[0];});
- return{title:title||'Đề thi',questions:qs,warn};
+ return{title:title||'Đề thi',questions:qs,warn,passages:passages.map(g=>({from:g.from,to:g.to,html:g.parts.join('')}))};
 }
 
 
@@ -70,13 +73,16 @@ function parseTN(html){
  const A=(i=>i<0?els.length:i)(els.findIndex(e=>e.tagName==='P'&&/ĐÁP ÁN THAM KHẢO|ĐÁP ÁN VÀ HƯỚNG DẪN|ĐÁP ÁN VÀ LỜI GIẢI/i.test(txt(e))));
  const SEC={I:'mc',II:'tf',III:'short'},RM={mc:'I',tf:'II',short:'III'};
  const md=(html.replace(/<[^>]+>/g,' ').match(/Mã đề:?\s*(\d+)/)||[])[1];
- const qs=[];let type=null,cur=null;
+ const qs=[];let type=null,cur=null,grp=null;const passages=[];
  for(const e of els.slice(0,A)){
   const t=txt(e),sm=t.match(/^PHẦN\s+(III|II|I)\b/i);
-  if(e.tagName==='P'&&sm){type=SEC[sm[1].toUpperCase()];cur=null;continue;}
+  if(e.tagName==='P'&&sm){type=SEC[sm[1].toUpperCase()];cur=null;grp=null;continue;}
   if(!type||/^[-–\s]*(HẾT|Thí sinh không|Họ, tên|Mã đề|Số báo danh)/.test(t))continue;
   const hasImg=!!e.querySelector('img'),m=e.textContent.match(/^\s*Câu\s*(\d+)\s*[.:]\s*/);
-  if(e.tagName==='P'&&m){cur={type,pn:+m[1],stem:[],items:[],opts:[],left:[],right:[],tn:true,mx:type==='tf'?1:.25};qs.push(cur);strip(e,/^\s*Câu\s*\d+\s*[.:]\s*/);if(txt(e)||hasImg)cur.stem.push(e.outerHTML);continue;}
+  const pr=e.tagName==='P'&&!/^\s*Câu\s*\d/.test(e.textContent)&&passRange(t);
+  if(pr){grp={from:pr[0],to:pr[1],parts:[e.outerHTML],id:passages.length};passages.push(grp);cur=null;continue;}
+  if(!cur&&grp&&!(e.tagName==='P'&&m)){if(t||hasImg)grp.parts.push(e.outerHTML);continue;}
+  if(e.tagName==='P'&&m){cur={type,pn:+m[1],stem:[],items:[],opts:[],left:[],right:[],tn:true,mx:type==='tf'?1:.25};qs.push(cur);if(grp){if(grp.to!=null&&+m[1]>grp.to)grp=null;else if(grp.from==null||+m[1]>=grp.from)cur.pid=grp.id}strip(e,/^\s*Câu\s*\d+\s*[.:]\s*/);if(txt(e)||hasImg)cur.stem.push(e.outerHTML);continue;}
   if(!cur||(!t&&!hasImg))continue;
   if(type==='mc'&&e.tagName==='TABLE'&&[...e.querySelectorAll('td,th')].filter(c=>/^[A-D]\.\s/.test(txt(c))).length>=2){[...e.querySelectorAll('td,th')].forEach(c=>{if(/^[A-D]\.\s/.test(txt(c)))cur.opts.push({k:txt(c)[0],html:strip(c,/^\s*[A-D]\.\s*/).innerHTML.replace(/<\/?p[^>]*>/g,'')});});}
   else if(type==='mc'&&/^[A-D]\.\s/.test(t)){
@@ -108,22 +114,25 @@ function parseTN(html){
   if(q.type==='mc'&&q.opts.length<4)warn.push(q.lbl+': chỉ nhận diện '+q.opts.length+' phương án (có thể phương án là hình ảnh)');
   if(q.type==='tf'&&q.items.length!==4)warn.push(q.lbl+': chưa đủ 4 ý a–d');});
  const ds=(html.replace(/<[^>]+>/g,' ').match(/ĐỀ SỐ\s*(\d+)/i)||[])[1];
- return{kind:'tn',min:50,title:(ds?'Đề thi thử Tốt nghiệp THPT 2027 – Sinh học – Đề số '+ds:'Đề thi thử Tốt nghiệp THPT – Sinh học')+(md?' (Mã đề '+md+')':''),questions:qs,warn};
+ return{kind:'tn',min:50,title:(ds?'Đề thi thử Tốt nghiệp THPT 2027 – Sinh học – Đề số '+ds:'Đề thi thử Tốt nghiệp THPT – Sinh học')+(md?' (Mã đề '+md+')':''),questions:qs,warn,passages:passages.map(g=>({from:g.from,to:g.to,html:g.parts.join('')}))};
 }
 
+function passRange(t){if(t.length>260||!/trả lời|làm/i.test(t)||!/^(Đọc|Dựa vào|Sử dụng|Quan sát|Cho thông tin|Thông tin|Từ thông tin|Dùng)/i.test(t))return null;const m=t.match(/(\d+)\s*(?:đến|tới|–|-|—)\s*(?:câu\s*)?(\d+)/i);return m?[+m[1],+m[2]]:null}
 function kindOf(html){const t=html.replace(/<\/(p|tr|h\d)>/gi,'\n').replace(/<[^>]+>/g,' ');
  const hs=t.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>/^PHẦN\s+(IV|III|II|I)\b/i.test(s));
  const first=hs.find(s=>/^PHẦN\s+I\b/i.test(s))||'';
  return(!hs.some(s=>/^PHẦN\s+IV\b/i.test(s))&&hs.some(s=>/^PHẦN\s+III\b/i.test(s))&&!/đúng\s*[\/ ]?\s*(hoặc\s*)?sai/i.test(first))?'tn':'vsat'}
 function parseText(raw){
  const L=String(raw).replace(/\r/g,'').split('\n'),E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>'),P=a=>a.filter(x=>x.trim()).map(x=>'<p>'+E(x.trim())+'</p>').join('');
- let kind='tn',title='',min=0,type='mc',cur=null;const qs=[];
+ let kind='tn',title='',min=0,type='mc',cur=null,grp=null,col=false;const qs=[],passages=[];
  for(let l of L){l=l.replace(/\s+$/,'');let m;
   if(!cur&&(m=l.match(/^(KIỂU|LOẠI)\s*:\s*(.+)/i))){kind=/vsat|đgnl|năng lực/i.test(m[2])?'vsat':'tn';continue}
   if(!cur&&(m=l.match(/^TÊN( ĐỀ)?\s*:\s*(.+)/i))){title=m[2].trim();continue}
   if(!cur&&(m=l.match(/^THỜI GIAN\s*:\s*(\d+)/i))){min=+m[1];continue}
-  if(m=l.match(/^#\s*(.+)/)){const t=m[1];type=/đúng|sai/i.test(t)?'tf':/ghép|nối/i.test(t)?'match':/ngắn|điền|tự tính/i.test(t)?'short':'mc';cur=null;continue}
-  if(m=l.match(/^Câu\s*(\d+)\s*[.:]\s*(.*)$/i)){cur={type,stem:[m[2]],items:[],opts:[],left:[],right:[],ans:null,ex:[],inEx:false};qs.push(cur);continue}
+  if(m=l.match(/^BÀI ĐỌC\s*(?:\(([^)]*)\))?\s*:?\s*(.*)$/i)){const rg=(m[1]||'').match(/(\d+)\s*(?:-|–|đến|tới)\s*(\d+)/);grp={from:rg?+rg[1]:null,to:rg?+rg[2]:null,lines:[m[2]],id:passages.length};passages.push(grp);col=true;cur=null;continue}
+  if(m=l.match(/^#\s*(.+)/)){grp=null;col=false;const t=m[1];type=/đúng|sai/i.test(t)?'tf':/ghép|nối/i.test(t)?'match':/ngắn|điền|tự tính/i.test(t)?'short':'mc';cur=null;continue}
+  if(m=l.match(/^Câu\s*(\d+)\s*[.:]\s*(.*)$/i)){col=false;cur={type,stem:[m[2]],items:[],opts:[],left:[],right:[],ans:null,ex:[],inEx:false};qs.push(cur);if(grp){if(grp.to!=null&&+m[1]>grp.to)grp=null;else if(grp.from==null||+m[1]>=grp.from)cur.pid=grp.id}continue}
+  if(col){grp.lines.push(l);continue}
   if(!cur)continue;
   if(m=l.match(/^(Đáp án|ĐA)\s*:\s*(.*)$/i)){cur.raw=m[2];cur.inEx=false;continue}
   if(m=l.match(/^(Giải thích|Hướng dẫn giải|Lời giải)\s*:\s*(.*)$/i)){cur.inEx=true;cur.ex.push(m[2]);continue}
@@ -143,7 +152,7 @@ function parseText(raw){
   else if(q.type==='tf'){const s=raw.replace(/đúng/gi,'Đ').replace(/sai/gi,'S').replace(/[^ĐSDTF10đsdtf]/g,'');q.ans=[...s].map(c=>/[ĐDT1]/i.test(c));if(q.items.length!==4)warn.push(name+': cần đủ 4 ý a), b), c), d)');if(q.ans.length!==q.items.length)warn.push(name+': số ý trong “Đáp án” chưa khớp số ý a–d')}
   else if(q.type==='match'){const a=[];for(const x of raw.matchAll(/(\d)\s*[-:→=]\s*([A-H])/g))a[+x[1]-1]=x[2];q.ans=a;if(a.length!==q.left.length||a.includes(undefined))warn.push(name+': đáp án ghép nối chưa đủ (ví dụ 1-B 2-A 3-D 4-C)')}
   else q.ans=raw||null;delete q.lbl2});
- return{kind,min:min||(kind==='tn'?50:60),title:title||'Đề thi mới',questions:qs,warn}}
+ return{kind,min:min||(kind==='tn'?50:60),title:title||'Đề thi mới',questions:qs,warn,passages:passages.map(g=>({from:g.from,to:g.to,html:P(g.lines)}))}}
 
 
 const SAMPLE_TN=`KIỂU: TOT NGHIEP
@@ -194,6 +203,10 @@ d) Pha tối cần ánh sáng trực tiếp.
 Giải thích: Pha sáng giải phóng O_{2}, pha tối tổng hợp đường.
 
 # TRẮC NGHIỆM
+BÀI ĐỌC (Câu 2-3): Đọc nội dung sau và trả lời các câu hỏi từ 2 đến 3.
+Lục lạp là bào quan có ở tế bào thực vật, chứa diệp lục. Trong lục lạp diễn ra quá trình quang hợp: pha sáng tạo ATP, NADPH và giải phóng O_{2}; pha tối sử dụng các sản phẩm này để tổng hợp đường.
+(Bài đọc có thể gồm nhiều đoạn. Hình ảnh và bảng số liệu hãy nạp bằng file Word.)
+
 Câu 2. Bào quan thực hiện quang hợp là
 A. Ti thể
 B. Lục lạp
@@ -202,8 +215,16 @@ D. Bộ máy Golgi
 Đáp án: B
 Giải thích: Quang hợp diễn ra ở lục lạp.
 
+Câu 3. Theo bài đọc, pha sáng giải phóng chất nào sau đây?
+A. CO_{2}
+B. Glucose
+C. O_{2}
+D. N_{2}
+Đáp án: C
+Giải thích: Pha sáng giải phóng O_{2}.
+
 # GHÉP NỐI
-Câu 3. Ghép bào quan ở cột trái với chức năng ở cột phải.
+Câu 4. Ghép bào quan ở cột trái với chức năng ở cột phải.
 1. Ti thể
 2. Lục lạp
 3. Ribosome
@@ -217,7 +238,7 @@ E. Vận chuyển lipid
 Giải thích: Mỗi bào quan có chức năng đặc trưng như trên.
 
 # TRẢ LỜI NGẮN
-Câu 4. Một tế bào 2n = 8 nguyên phân 3 lần liên tiếp. Tạo ra bao nhiêu tế bào con?
+Câu 5. Một tế bào 2n = 8 nguyên phân 3 lần liên tiếp. Tạo ra bao nhiêu tế bào con?
 Đáp án: 8
 Giải thích: 2^{3} = 8 tế bào.
 `;

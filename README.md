@@ -6,14 +6,15 @@ Trang web: https://hungsttdh-gif.github.io/
 - `index.html` – trang web cho học sinh (giao diện mới, dễ dùng trên điện thoại).
 - `exams.json` – kho đề.
 - `tao-de.html` – công cụ của thầy để tạo `exams.json` (nạp file Word hoặc gõ văn bản).
-- `MAU/` – các file mẫu: 2 mẫu đề Tốt nghiệp, 2 mẫu đề VSAT (Word) và 2 mẫu nhập nhanh (.txt).
+- `MAU/` – các file mẫu: 2 mẫu đề Tốt nghiệp, 2 mẫu đề VSAT, 1 mẫu đề có bài đọc (Word) và 2 mẫu nhập nhanh (.txt).
 - `config.json`, `Code.gs`, `HUONG_DAN_GIAO_VIEN.md` – phần nối bảng điểm Google Sheets (nếu thầy đã làm thì không cần đụng tới).
 
 ## Cập nhật bản mới (khi thầy nhận gói “cập nhật”)
 1. Giải nén file zip.
 2. Vào kho GitHub → **Add file → Upload files** (Thêm file → Tải file lên).
 3. Kéo `index.html`, `tao-de.html`, `README.md` và thư mục `MAU` vào → **Commit changes** (Lưu thay đổi).
-4. Không cần tải lại `exams.json` và `config.json` để khỏi mất đề và địa chỉ bảng điểm đang dùng.
+4. Tải cả `exams.json` mới (đã gồm 5 đề với bài đọc được sửa). Nếu trước đó thầy đã nạp thêm đề khác ngoài 5 đề này, đừng thay file; hãy dùng `tao-de.html` mở `exams.json` cũ rồi nạp lại các file Word có bài đọc.
+5. Không tải lại `config.json` để khỏi mất địa chỉ bảng điểm đang dùng.
 
 ## Nạp đề mới – 3 cách
 Mở `https://hungsttdh-gif.github.io/tao-de.html` trên máy tính:
@@ -25,6 +26,9 @@ Mở `https://hungsttdh-gif.github.io/tao-de.html` trên máy tính:
 3. Sửa tên đề và số phút nếu cần (bước 3). Đề VSAT nên có chữ “ĐỀ SỐ n” trong tên.
 4. Bấm **Tải exams.json**. Nếu máy đổi tên thành `exams (1).json` thì đổi lại đúng `exams.json`.
 5. Lên GitHub: **Add file → Upload files**, kéo `exams.json` mới vào, **Commit changes**. Sau 1–2 phút học sinh thấy đề mới.
+
+## Đề có bài đọc (câu chùm)
+Trong file Word, đặt dòng hướng dẫn dạng **“Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12.”** ngay trước bài đọc (văn bản, bảng, hình ảnh), rồi tới Câu 10, 11, 12. Trang web tự hiện bài đọc cạnh các câu 10–12 (máy tính: bài đọc bên trái, câu hỏi bên phải; điện thoại: bài đọc ở trên). Xem file `MAU/MAU_DE_VSAT_BAI_DOC.docx`.
 
 ## Cú pháp nhập nhanh bằng văn bản
 ```
@@ -53,6 +57,7 @@ A. ...  B. ...  C. ...  D. ...      (cột phải)
 Câu 1. Nội dung
 Đáp án: 14,3
 ```
+Bài đọc dùng dòng `BÀI ĐỌC (Câu 2-3): ...` đặt trước các câu của bài đọc (hình ảnh nên nạp bằng Word).
 Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 
 ## Lưu ý
