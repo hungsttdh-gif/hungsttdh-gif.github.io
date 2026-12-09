@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Công cụ tạo đề – Thầy Đỗ Hùng</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<style>*{box-sizing:border-box}body{font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif;background:#f3f5fb;color:#1d2433;margin:0}main{max-width:920px;margin:0 auto;padding:16px}.c{background:#fff;border:1px solid #e2e6ef;border-radius:16px;padding:18px;margin-bottom:14px}h1{margin:0 0 6px;font-size:22px}h2{margin:0 0 10px;font-size:18px}
+.b{background:#2457d6;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;display:inline-block;margin:4px 6px 4px 0;font-size:15px}.b.o{background:#e07b00}.b.g{background:#e8efff;color:#2457d6}.b.r{background:#fde8e9;color:#c0262d}
+.e{background:#fde8e9;color:#c0262d;border-radius:10px;padding:8px 12px;margin:6px 0}.ok{color:#12803c;margin:4px 0}.m{color:#667085;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tab{border:2px solid #e2e6ef;background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}.tab.on{border-color:#2457d6;background:#e8efff;color:#2457d6}
+textarea{width:100%;min-height:260px;font:14px/1.5 Consolas,monospace;border:2px solid #e2e6ef;border-radius:12px;padding:10px}input[type=text],input[type=number]{border:2px solid #e2e6ef;border-radius:8px;padding:8px 10px;font-size:15px}
+.r{border:1px solid #e2e6ef;border-radius:12px;padding:12px;margin:8px 0}.r .t{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.r input[type=text]{flex:1;min-width:220px}.tag{display:inline-block;background:#e8efff;color:#2457d6;border-radius:99px;padding:2px 10px;font-size:13px;margin-right:4px}
+a.d{display:inline-block;margin:4px 8px 4px 0;color:#2457d6;font-weight:600}</style></head><body><main>
+<div class="c"><h1>🛠️ Công cụ tạo đề – THẦY ĐỖ HÙNG</h1><p class="m">Tạo file <b>exams.json</b> (kho đề của trang web) bằng một trong hai cách: <b>nạp file Word</b> (tự nhận dạng đề VSAT hoặc Tốt nghiệp) hoặc <b>gõ/dán văn bản theo mẫu ngắn</b>. Sau đó tải <b>exams.json</b> và đưa lên GitHub thay file cũ.</p>
+<label class="b g">📂 Bước 1: Mở exams.json hiện có (để giữ các đề cũ)<input type="file" accept=".json" hidden id="fj"></label><div id="msg0"></div></div>
+<div class="c"><h2>Bước 2: Thêm đề</h2><div class="tabs"><button class="tab on" data-t="w">📄 Từ file Word</button><button class="tab" data-t="t">✍️ Nhập nhanh bằng văn bản</button><button class="tab" data-t="m">📥 Tải file mẫu</button></div>
+<div id="pw"><label class="b">📄 Chọn file Word (.docx) – tự nhận dạng dạng đề<input type="file" accept=".docx" multiple hidden id="fw"></label><p class="m">Chọn được nhiều file cùng lúc. Công cụ tự nhận ra đề VSAT hay đề Tốt nghiệp và nhiều kiểu trình bày khác nhau (xem các file mẫu).</p></div>
+<div id="pt" hidden><p class="m">Gõ hoặc dán đề theo mẫu ngắn: mỗi câu gồm <b>Câu n.</b>, các phương án, dòng <b>Đáp án:</b> và dòng <b>Giải thích:</b>. Viết chỉ số dưới/trên bằng <code>CO_{2}</code>, <code>x^{2}</code>.</p>
+<button class="b g" id="s1">Chèn mẫu Tốt nghiệp</button><button class="b g" id="s2">Chèn mẫu VSAT</button><textarea id="tx" placeholder="KIỂU: TOT NGHIEP&#10;TÊN ĐỀ: ...&#10;THỜI GIAN: 50&#10;&#10;# PHẦN I – TRẮC NGHIỆM&#10;Câu 1. ...&#10;A. ...&#10;Đáp án: B"></textarea><br><button class="b" id="ta">➕ Thêm đề này vào danh sách</button></div>
+<div id="pm" hidden><p class="m">Tải về, thay nội dung mẫu bằng đề của thầy rồi nạp lại ở thẻ “Từ file Word”.</p>
+<a class="d" href="MAU/MAU_DE_TOT_NGHIEP.docx">📄 Mẫu đề Tốt nghiệp (kiểu 1)</a><a class="d" href="MAU/MAU_DE_TOT_NGHIEP_KIEU_2.docx">📄 Mẫu đề Tốt nghiệp (kiểu 2)</a><a class="d" href="MAU/MAU_DE_VSAT.docx">📄 Mẫu đề VSAT (kiểu 1)</a><a class="d" href="MAU/MAU_DE_VSAT_KIEU_2.docx">📄 Mẫu đề VSAT (kiểu 2)</a><a class="d" href="MAU/MAU_NHAP_NHANH_TOT_NGHIEP.txt">📝 Mẫu nhập nhanh Tốt nghiệp (.txt)</a><a class="d" href="MAU/MAU_NHAP_NHANH_VSAT.txt">📝 Mẫu nhập nhanh VSAT (.txt)</a></div>
+<div id="msg"></div></div>
+<div class="c"><h2>Bước 3: Kiểm tra danh sách (<span id="n">0</span> đề)</h2><div id="ls"><p class="m">Chưa có đề nào.</p></div><p class="m">Mẹo: đề VSAT nên có chữ “ĐỀ SỐ n” trong tên để thẻ đề hiện đúng số.</p>
+<button class="b" id="dl">⬇ Bước 4: Tải exams.json</button></div></main>
+<script>
+function parseExam(html){
+ const doc=new DOMParser().parseFromString('<body>'+html,'text/html');
+ const els=[...doc.body.children];
+ const txt=e=>e.textContent.replace(/\s+/g,' ').trim();
+ const strip=(el,re)=>{let m=el.textContent.match(re);if(!m)return el;let rem=m[0].length;
+  const w=doc.createTreeWalker(el,4);let n;while(rem>0&&(n=w.nextNode())){const k=Math.min(rem,n.nodeValue.length);n.nodeValue=n.nodeValue.slice(k);rem-=k;}return el;};
+ let split=els.findIndex(e=>/PHẦN\s*2/i.test(txt(e)));if(split<0)split=els.length;
+ const qs=[];let type=null,cur=null,title='';
+ for(const e of els.slice(0,split)){
+  const t=txt(e);
+  if(!qs.length&&!title&&/ĐỀ SỐ|BÀI THI/i.test(t)){const m=t.match(/(ĐỀ SỐ\s*\d+)/i);const s=t.match(/BÀI THI:\s*([^(]+)/i);title=[m&&m[1],s&&s[1].trim()].filter(Boolean).join(' – ');}
+  const sec=t.match(/^(PHẦN\s+)?[IVX]+\.\s/i);
+  if(e.tagName==='P'&&sec){if(/đúng\s*(hoặc|\/)\s*sai/i.test(t))type='tf';else if(/ghép|nối/i.test(t))type='match';else if(/trả lời ngắn|ghi câu trả lời/i.test(t))type='short';else type='mc';cur=null;continue;}
+  const m=e.textContent.match(/^\s*Câu\s*(\d+)\s*[:.]?\s*/);
+  if(e.tagName==='P'&&m){cur={n:+m[1],type,stem:[],items:[],opts:[],left:[],right:[]};qs.push(cur);strip(e,/^\s*Câu\s*\d+\s*[:.]?\s*/);if(txt(e))cur.stem.push(e.outerHTML);continue;}
+  if(!cur||/^(Trả lời:|[-–\s]*HẾT)/.test(t))continue;
+  if(e.tagName==='TABLE'){
+   const rows=[...e.rows].map(r=>[...r.cells]);const h=txt(rows[0][0]);
+   if(/Mệnh đề/i.test(h))cur.items=rows.slice(1).map(r=>strip(r[0],/^\s*(\d+\s*\.|[a-d]\s*\))\s*/i).innerHTML);
+   else if(/Cột\s*(trái|1)/i.test(h)){rows.slice(1).forEach(r=>{if(txt(r[0]))cur.left.push(strip(r[0],/^\s*\d+\s*\.\s*/).innerHTML);const k=txt(r[1]).match(/^([A-H])\./);if(k)cur.right.push({k:k[1],html:strip(r[1],/^\s*[A-H]\.\s*/).innerHTML});});}
+   else cur.stem.push(e.outerHTML);
+  }else if(cur.type==='mc'&&/^[A-D][.)]\s/.test(t)){
+   const parts=e.innerHTML.split(/<br\s*\/?>|\t/);
+   parts.forEach(p=>{const d=doc.createElement('div');d.innerHTML=p;const tt=txt(d);const k=tt.match(/^([A-D])[.)]\s/);if(k)cur.opts.push({k:k[1],html:strip(d,/^\s*[A-D][.)]\s*/).innerHTML});});
+  }else cur.stem.push(e.outerHTML);
+ }
+ const ans={},ex={};
+ for(const e of els.slice(split)){
+  if(e.tagName==='TABLE'){const rows=[...e.rows].map(r=>[...r.cells].map(txt));const h=rows[0];
+   if(/Ý\s*1/.test(h[1]||''))rows.slice(1).forEach(r=>ans[+r[0].replace(/\D/g,'')]=r.slice(1,5).map(x=>/^đ/i.test(x)));
+   else if(/→/.test(h[1]||''))rows.slice(1).forEach(r=>ans[+r[0].replace(/\D/g,'')]=r.slice(1,5));
+   else h.slice(1).forEach((c,i)=>{if(/^\d+$/.test(c))ans[+c]=rows[1][i+1];});
+  }else{const m=e.textContent.match(/^\s*Câu\s*(\d+)\s*[:.]?\s*\([^)]*\)\s*\.?\s*/);if(m){ex[+m[1]]=strip(e,/^\s*Câu\s*\d+\s*[:.]?\s*\([^)]*\)\s*\.?\s*/).innerHTML;}}
+ }
+ const warn=[];
+ qs.forEach(q=>{q.ans=ans[q.n];q.expl=ex[q.n]||'';q.stem=q.stem.join('');
+  if(q.ans==null)warn.push('Câu '+q.n+': thiếu đáp án');
+  if(q.type==='mc'&&q.opts.length<2)warn.push('Câu '+q.n+': chưa nhận diện đủ phương án A–D');
+  if(q.type==='tf'&&q.items.length<1)warn.push('Câu '+q.n+': không có mệnh đề');
+  if(q.type==='mc')q.ans=(q.ans||'').trim()[0];});
+ return{title:title||'Đề thi',questions:qs,warn};
+}
+
+
+function parseTN(html){
+ const doc=new DOMParser().parseFromString('<body>'+html,'text/html');const els=[...doc.body.children];
+ const txt=e=>e.textContent.replace(/\s+/g,' ').trim();
+ const strip=(el,re)=>{let m=el.textContent.match(re);if(!m)return el;let rem=m[0].length;const w=doc.createTreeWalker(el,4);let n;while(rem>0&&(n=w.nextNode())){const k=Math.min(rem,n.nodeValue.length);n.nodeValue=n.nodeValue.slice(k);rem-=k;}return el;};
+ const A=(i=>i<0?els.length:i)(els.findIndex(e=>e.tagName==='P'&&/ĐÁP ÁN THAM KHẢO|ĐÁP ÁN VÀ HƯỚNG DẪN|ĐÁP ÁN VÀ LỜI GIẢI/i.test(txt(e))));
+ const SEC={I:'mc',II:'tf',III:'short'},RM={mc:'I',tf:'II',short:'III'};
+ const md=(html.replace(/<[^>]+>/g,' ').match(/Mã đề:?\s*(\d+)/)||[])[1];
+ const qs=[];let type=null,cur=null;
+ for(const e of els.slice(0,A)){
+  const t=txt(e),sm=t.match(/^PHẦN\s+(III|II|I)\b/i);
+  if(e.tagName==='P'&&sm){type=SEC[sm[1].toUpperCase()];cur=null;continue;}
+  if(!type||/^[-–\s]*(HẾT|Thí sinh không|Họ, tên|Mã đề|Số báo danh)/.test(t))continue;
+  const hasImg=!!e.querySelector('img'),m=e.textContent.match(/^\s*Câu\s*(\d+)\s*[.:]\s*/);
+  if(e.tagName==='P'&&m){cur={type,pn:+m[1],stem:[],items:[],opts:[],left:[],right:[],tn:true,mx:type==='tf'?1:.25};qs.push(cur);strip(e,/^\s*Câu\s*\d+\s*[.:]\s*/);if(txt(e)||hasImg)cur.stem.push(e.outerHTML);continue;}
+  if(!cur||(!t&&!hasImg))continue;
+  if(type==='mc'&&e.tagName==='TABLE'&&[...e.querySelectorAll('td,th')].filter(c=>/^[A-D]\.\s/.test(txt(c))).length>=2){[...e.querySelectorAll('td,th')].forEach(c=>{if(/^[A-D]\.\s/.test(txt(c)))cur.opts.push({k:txt(c)[0],html:strip(c,/^\s*[A-D]\.\s*/).innerHTML.replace(/<\/?p[^>]*>/g,'')});});}
+  else if(type==='mc'&&/^[A-D]\.\s/.test(t)){
+   let parts=e.innerHTML.split(/(?=<strong>\s*[B-D]\.\s*<\/strong>)/);
+   if(parts.length<2&&/\sB\.\s/.test(t))parts=e.innerHTML.split(/\s+(?=[B-D]\.\s)/);
+   parts.forEach(p=>{const d=doc.createElement('div');d.innerHTML=p;const k=txt(d).match(/^([A-D])\.\s/);if(k)cur.opts.push({k:k[1],html:strip(d,/^\s*[A-D]\.\s*/).innerHTML});});
+  }else if(type==='tf'&&/^[a-d]\)\s/.test(t))cur.items.push(strip(e,/^\s*[a-d]\)\s*/).innerHTML);
+  else cur.stem.push(e.outerHTML);
+ }
+ const ans={mc:{},tf:{},short:{}},ex={mc:{},tf:{},short:{}};let sec=null,cn=null;
+ const isL=v=>/^[A-D]$/i.test(String(v).trim()),isN=v=>/^(Câu\s*)?\d+$/.test(v||'');
+ for(const e of els.slice(A+1)){
+  const t=txt(e);
+  if(e.tagName==='TABLE'){const rows=[...e.rows].map(r=>[...r.cells].map(txt));
+   rows.forEach((r,i)=>{const nx=rows[i+1];
+    if(r[0]==='Câu'&&/^\d+$/.test(r[1]||'')&&nx&&/^đáp án/i.test(nx[0]||'')){const vs=nx.slice(1).filter(Boolean),k=vs.length&&vs.every(isL)?'mc':'short';r.slice(1).forEach((c,j)=>{if(/^\d+$/.test(c))ans[k][+c]=nx[j+1]})}
+    else if(isN(r[0])&&r.length>=5)ans.tf[+r[0].replace(/\D/g,'')]=r.slice(1,5).map(x=>/^đ/i.test(x));
+    else if(isN(r[0])&&r.length>=2)ans[isL(r[1])?'mc':'short'][+r[0].replace(/\D/g,'')]=r[1];});
+   continue;}
+  const sm=t.match(/^Phần\s+(III|II|I)\b/i);
+  if(sm){sec=SEC[sm[1].toUpperCase()];cn=null;continue;}
+  const c=e.textContent.match(/^\s*Câu\s*(\d+)\b/);
+  if(c&&sec){cn=+c[1];ex[sec][cn]='';strip(e,/^\s*Câu\s*\d+\s*(?:[–\-]\s*[A-D]\s*[:.]|[:.]|\([^)]*\)\s*\.?)?\s*/);if(txt(e)||e.querySelector('img'))ex[sec][cn]+=e.outerHTML;continue;}
+  if(sec&&cn&&(t||e.querySelector('img')))ex[sec][cn]+=e.outerHTML;}
+ const warn=[];
+ qs.forEach((q,i)=>{q.n=i+1;q.opts.sort((a,b)=>a.k<b.k?-1:1);q.sl=RM[q.type]+'.'+q.pn;q.lbl='Phần '+RM[q.type]+' · Câu '+q.pn;q.ans=ans[q.type][q.pn];q.expl=ex[q.type][q.pn]||'';q.stem=q.stem.join('');
+  if(q.type==='mc'&&q.ans!=null)q.ans=String(q.ans).trim()[0];
+  if(q.ans==null)warn.push(q.lbl+': thiếu đáp án');
+  if(q.type==='mc'&&q.opts.length<4)warn.push(q.lbl+': chỉ nhận diện '+q.opts.length+' phương án (có thể phương án là hình ảnh)');
+  if(q.type==='tf'&&q.items.length!==4)warn.push(q.lbl+': chưa đủ 4 ý a–d');});
+ const ds=(html.replace(/<[^>]+>/g,' ').match(/ĐỀ SỐ\s*(\d+)/i)||[])[1];
+ return{kind:'tn',min:50,title:(ds?'Đề thi thử Tốt nghiệp THPT 2027 – Sinh học – Đề số '+ds:'Đề thi thử Tốt nghiệp THPT – Sinh học')+(md?' (Mã đề '+md+')':''),questions:qs,warn};
+}
+
+function kindOf(html){const t=html.replace(/<\/(p|tr|h\d)>/gi,'\n').replace(/<[^>]+>/g,' ');
+ const hs=t.split('\n').map(s=>s.replace(/\s+/g,' ').trim()).filter(s=>/^PHẦN\s+(IV|III|II|I)\b/i.test(s));
+ const first=hs.find(s=>/^PHẦN\s+I\b/i.test(s))||'';
+ return(!hs.some(s=>/^PHẦN\s+IV\b/i.test(s))&&hs.some(s=>/^PHẦN\s+III\b/i.test(s))&&!/đúng\s*[\/ ]?\s*(hoặc\s*)?sai/i.test(first))?'tn':'vsat'}
+function parseText(raw){
+ const L=String(raw).replace(/\r/g,'').split('\n'),E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>'),P=a=>a.filter(x=>x.trim()).map(x=>'<p>'+E(x.trim())+'</p>').join('');
+ let kind='tn',title='',min=0,type='mc',cur=null;const qs=[];
+ for(let l of L){l=l.replace(/\s+$/,'');let m;
+  if(!cur&&(m=l.match(/^(KIỂU|LOẠI)\s*:\s*(.+)/i))){kind=/vsat|đgnl|năng lực/i.test(m[2])?'vsat':'tn';continue}
+  if(!cur&&(m=l.match(/^TÊN( ĐỀ)?\s*:\s*(.+)/i))){title=m[2].trim();continue}
+  if(!cur&&(m=l.match(/^THỜI GIAN\s*:\s*(\d+)/i))){min=+m[1];continue}
+  if(m=l.match(/^#\s*(.+)/)){const t=m[1];type=/đúng|sai/i.test(t)?'tf':/ghép|nối/i.test(t)?'match':/ngắn|điền|tự tính/i.test(t)?'short':'mc';cur=null;continue}
+  if(m=l.match(/^Câu\s*(\d+)\s*[.:]\s*(.*)$/i)){cur={type,stem:[m[2]],items:[],opts:[],left:[],right:[],ans:null,ex:[],inEx:false};qs.push(cur);continue}
+  if(!cur)continue;
+  if(m=l.match(/^(Đáp án|ĐA)\s*:\s*(.*)$/i)){cur.raw=m[2];cur.inEx=false;continue}
+  if(m=l.match(/^(Giải thích|Hướng dẫn giải|Lời giải)\s*:\s*(.*)$/i)){cur.inEx=true;cur.ex.push(m[2]);continue}
+  if(cur.inEx){cur.ex.push(l);continue}
+  if(cur.type==='mc'&&(m=l.match(/^([A-D])[.)]\s+(.*)/)))cur.opts.push({k:m[1],html:E(m[2])});
+  else if(cur.type==='tf'&&(m=l.match(/^([a-d])\)\s+(.*)/)))cur.items.push(E(m[2]));
+  else if(cur.type==='match'&&(m=l.match(/^(\d)[.)]\s+(.*)/)))cur.left.push(E(m[2]));
+  else if(cur.type==='match'&&(m=l.match(/^([A-H])[.)]\s+(.*)/)))cur.right.push({k:m[1],html:E(m[2])});
+  else cur.stem.push(l)}
+ const RM={mc:'I',tf:'II',short:'III'},cnt={},warn=[];
+ qs.forEach((q,i)=>{q.n=i+1;cnt[q.type]=(cnt[q.type]||0)+1;q.pn=cnt[q.type];const raw=(q.raw||'').trim();
+  if(kind==='tn'){q.tn=true;q.mx=q.type==='tf'?1:.25;q.sl=(RM[q.type]||'IV')+'.'+q.pn;q.lbl='Phần '+(RM[q.type]||'IV')+' · Câu '+q.pn}
+  q.lbl2=q.lbl;q.stem=P(q.stem);q.expl=P(q.ex);delete q.ex;delete q.inEx;delete q.raw;
+  const name=q.lbl||'Câu '+q.n;
+  if(!raw)warn.push(name+': thiếu dòng “Đáp án:”');
+  if(q.type==='mc'){q.ans=raw?raw[0].toUpperCase():null;if(q.opts.length<2)warn.push(name+': chưa đủ phương án A–D')}
+  else if(q.type==='tf'){const s=raw.replace(/đúng/gi,'Đ').replace(/sai/gi,'S').replace(/[^ĐSDTF10đsdtf]/g,'');q.ans=[...s].map(c=>/[ĐDT1]/i.test(c));if(q.items.length!==4)warn.push(name+': cần đủ 4 ý a), b), c), d)');if(q.ans.length!==q.items.length)warn.push(name+': số ý trong “Đáp án” chưa khớp số ý a–d')}
+  else if(q.type==='match'){const a=[];for(const x of raw.matchAll(/(\d)\s*[-:→=]\s*([A-H])/g))a[+x[1]-1]=x[2];q.ans=a;if(a.length!==q.left.length||a.includes(undefined))warn.push(name+': đáp án ghép nối chưa đủ (ví dụ 1-B 2-A 3-D 4-C)')}
+  else q.ans=raw||null;delete q.lbl2});
+ return{kind,min:min||(kind==='tn'?50:60),title:title||'Đề thi mới',questions:qs,warn}}
+
+
+const SAMPLE_TN=`KIỂU: TOT NGHIEP
+TÊN ĐỀ: Đề thi thử Tốt nghiệp THPT 2027 – Sinh học – Đề số 2
+THỜI GIAN: 50
+
+# PHẦN I – TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN
+Câu 1. Phân tử nào sau đây mang bộ ba đối mã (anticodon)?
+A. mRNA
+B. tRNA
+C. rRNA
+D. DNA
+Đáp án: B
+Giải thích: tRNA mang bộ ba đối mã khớp bổ sung với codon trên mRNA.
+
+Câu 2. Công thức phân tử của khí carbon dioxide là
+A. CO
+B. CO_{2}
+C. C_{2}H_{4}
+D. O_{2}
+Đáp án: B
+Giải thích: Khí carbon dioxide có công thức CO_{2}.
+
+# PHẦN II – ĐÚNG SAI
+Câu 1. Khi nói về quá trình nhân đôi DNA, mỗi phát biểu sau đây đúng hay sai?
+a) Nhân đôi DNA diễn ra theo nguyên tắc bổ sung.
+b) Cả hai mạch mới đều được tổng hợp liên tục.
+c) Nhân đôi DNA diễn ra theo nguyên tắc bán bảo tồn.
+d) Enzyme DNA polymerase tổng hợp mạch mới theo chiều 3' → 5'.
+Đáp án: Đ S Đ S
+Giải thích: (a) Đúng. (b) Sai: một mạch tổng hợp liên tục, mạch kia gián đoạn. (c) Đúng. (d) Sai: chiều 5' → 3'.
+
+# PHẦN III – TRẢ LỜI NGẮN
+Câu 1. Một gene có 3000 nucleotide. Gene này có bao nhiêu bộ ba?
+Đáp án: 1000
+Giải thích: 3000 : 3 = 1000.
+`,SAMPLE_VS=`KIỂU: VSAT
+TÊN ĐỀ: ĐỀ SỐ 4 – SINH HỌC
+THỜI GIAN: 60
+
+# ĐÚNG SAI
+Câu 1. Xét các phát biểu về quang hợp. Mỗi phát biểu sau đây đúng hay sai?
+a) Quang hợp diễn ra ở lục lạp.
+b) Pha sáng tạo ra đường glucose.
+c) Pha sáng giải phóng O_{2}.
+d) Pha tối cần ánh sáng trực tiếp.
+Đáp án: Đ S Đ S
+Giải thích: Pha sáng giải phóng O_{2}, pha tối tổng hợp đường.
+
+# TRẮC NGHIỆM
+Câu 2. Bào quan thực hiện quang hợp là
+A. Ti thể
+B. Lục lạp
+C. Ribosome
+D. Bộ máy Golgi
+Đáp án: B
+Giải thích: Quang hợp diễn ra ở lục lạp.
+
+# GHÉP NỐI
+Câu 3. Ghép bào quan ở cột trái với chức năng ở cột phải.
+1. Ti thể
+2. Lục lạp
+3. Ribosome
+4. Lysosome
+A. Quang hợp
+B. Hô hấp tế bào
+C. Tiêu hóa nội bào
+D. Tổng hợp protein
+E. Vận chuyển lipid
+Đáp án: 1-B 2-A 3-D 4-C
+Giải thích: Mỗi bào quan có chức năng đặc trưng như trên.
+
+# TRẢ LỜI NGẮN
+Câu 4. Một tế bào 2n = 8 nguyên phân 3 lần liên tiếp. Tạo ra bao nhiêu tế bào con?
+Đáp án: 8
+Giải thích: 2^{3} = 8 tế bào.
+`;
+let ex=[];const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAMES={tf:'Đúng/Sai',mc:'Trắc nghiệm',match:'Ghép nối',short:'Trả lời ngắn'};
+function render(){$('#n').textContent=ex.length;$('#ls').innerHTML=ex.length?ex.map((e,i)=>{const c={};e.questions.forEach(q=>c[q.type]=(c[q.type]||0)+1);
+ return`<div class="r"><div class="t"><input type="text" data-i="${i}" data-f="title" value="${esc(e.title)}"><label>Phút <input type="number" min="5" max="180" style="width:70px" data-i="${i}" data-f="min" value="${e.min||60}"></label><button class="b r" data-d="${i}">Xóa</button></div>
+ <div class="m" style="margin-top:6px"><span class="tag">${e.kind==='tn'?'Tốt nghiệp':'VSAT'}</span>${e.questions.length} câu: ${Object.keys(c).map(k=>NAMES[k]+' '+c[k]).join(' · ')}</div></div>`}).join(''):'<p class="m">Chưa có đề nào.</p>';
+ $('#ls').querySelectorAll('input').forEach(x=>x.onchange=()=>{const e=ex[+x.dataset.i];if(x.dataset.f==='title')e.title=x.value.trim()||e.title;else e.min=+x.value||60});
+ $('#ls').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ex.splice(+b.dataset.d,1);render()})}
+const say=h=>$('#msg').innerHTML=h;
+function put(x,name,file){const w=x.warn||[];delete x.warn;x.kind=x.kind==='tn'?'tn':'vsat';x.min=x.min||(x.kind==='tn'?50:60);
+ if(file&&!/đề số\s*\d+/i.test(x.title))x.title+=' – '+file.replace(/\.[^.]+$/,'');
+ ex=ex.filter(e=>e.title!==x.title);ex.push(x);
+ return w.length?`<div class="e"><b>${esc(name)}</b>: đã đọc ${x.questions.length} câu nhưng cần kiểm tra:<br>${w.map(esc).join('<br>')}</div>`:`<p class="ok">✔ ${esc(name)}: ${x.questions.length} câu, đủ đáp án.</p>`}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#pw').hidden=t.dataset.t!=='w';$('#pt').hidden=t.dataset.t!=='t';$('#pm').hidden=t.dataset.t!=='m'});
+$('#fw').onchange=async e=>{let out='';for(const f of [...e.target.files]){try{const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});const k=kindOf(r.value);const x=k==='tn'?parseTN(r.value):parseExam(r.value);
+ if(!x.questions.length)throw new Error('không tìm thấy câu hỏi dạng “Câu 1:”');out+=put(x,f.name+' ('+(k==='tn'?'Tốt nghiệp':'VSAT')+')',f.name)}catch(er){out+=`<div class="e">${esc(f.name)}: ${esc(er.message)}</div>`}}say(out);render();e.target.value=''};
+$('#s1').onclick=()=>$('#tx').value=SAMPLE_TN;$('#s2').onclick=()=>$('#tx').value=SAMPLE_VS;
+$('#ta').onclick=()=>{const t=$('#tx').value;if(!t.trim())return say('<div class="e">Chưa có nội dung. Bấm “Chèn mẫu” để xem cách viết.</div>');const x=parseText(t);if(!x.questions.length)return say('<div class="e">Không tìm thấy câu hỏi dạng “Câu 1.”</div>');say(put(x,x.title));render()};
+$('#fj').onchange=async e=>{try{ex=JSON.parse(await e.target.files[0].text());$('#msg0').innerHTML='<p class="ok">✔ Đã mở exams.json: '+ex.length+' đề.</p>';render()}catch(er){$('#msg0').innerHTML='<div class="e">Không đọc được file: '+esc(er.message)+'</div>'}};
+$('#dl').onclick=()=>{if(!ex.length)return say('<div class="e">Chưa có đề nào để tải.</div>');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ex)],{type:'application/json'}));a.download='exams.json';document.body.appendChild(a);a.click();a.remove();say('<p class="ok">✔ Đã tải exams.json (xem thư mục Tải xuống). Đổi tên thành đúng <b>exams.json</b> nếu máy thêm “(1)”, rồi tải lên GitHub.</p>')};
+</script></body></html>

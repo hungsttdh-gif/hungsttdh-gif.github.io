@@ -1,54 +1,60 @@
 # Ôn thi Sinh học – THẦY ĐỖ HÙNG (TN – ĐGNL – VSAT)
 
-Trang web luyện thi trực tuyến: học sinh đăng nhập bằng họ tên và số điện thoại, làm đề, tự chấm điểm, xem lời giải và xuất điểm ra Excel.
+Trang web: https://hungsttdh-gif.github.io/
 
-> **Tài khoản GitHub của thầy:** `hungsttdh-gif`
-> Tạo kho có tên đúng là **`hungsttdh-gif.github.io`** (chế độ công khai) thì địa chỉ trang web sẽ là: **https://hungsttdh-gif.github.io/**
+## Các file / thư mục
+- `index.html` – trang web cho học sinh (giao diện mới, dễ dùng trên điện thoại).
+- `exams.json` – kho đề.
+- `tao-de.html` – công cụ của thầy để tạo `exams.json` (nạp file Word hoặc gõ văn bản).
+- `MAU/` – các file mẫu: 2 mẫu đề Tốt nghiệp, 2 mẫu đề VSAT (Word) và 2 mẫu nhập nhanh (.txt).
+- `config.json`, `Code.gs`, `HUONG_DAN_GIAO_VIEN.md` – phần nối bảng điểm Google Sheets (nếu thầy đã làm thì không cần đụng tới).
 
-## Các file trong gói
-- `index.html` – trang web cho học sinh.
-- `exams.json` – kho đề (đã có sẵn 4 đề).
-- `tao-de.html` – công cụ của thầy: đổi file Word đề thi thành `exams.json`.
-- `config.json` – nơi dán địa chỉ bảng điểm Google Sheets (xem `HUONG_DAN_GIAO_VIEN.md`).
-- `Code.gs` – mã dán vào Google Apps Script để nhận điểm của học sinh.
-- `HUONG_DAN_GIAO_VIEN.md` – hướng dẫn bật giao diện giáo viên (theo dõi học sinh, thống kê điểm).
-- `.nojekyll` – file kỹ thuật của GitHub (có thể không hiện trong thư mục, không sao).
+## Cập nhật bản mới (khi thầy nhận gói “cập nhật”)
+1. Giải nén file zip.
+2. Vào kho GitHub → **Add file → Upload files** (Thêm file → Tải file lên).
+3. Kéo `index.html`, `tao-de.html`, `README.md` và thư mục `MAU` vào → **Commit changes** (Lưu thay đổi).
+4. Không cần tải lại `exams.json` và `config.json` để khỏi mất đề và địa chỉ bảng điểm đang dùng.
 
-## Bảng đối chiếu các nút trên GitHub (giao diện GitHub bằng tiếng Anh)
-| Chữ trên màn hình | Nghĩa tiếng Việt |
-|---|---|
-| New repository | Tạo kho lưu trữ mới |
-| Repository name | Tên kho |
-| Public | Công khai (ai cũng xem được) |
-| Create repository | Tạo kho |
-| uploading an existing file | tải lên file có sẵn |
-| Commit changes | Lưu thay đổi |
-| Settings | Cài đặt |
-| Pages | Trang web (GitHub Pages) |
-| Deploy from a branch | Phát hành từ một nhánh |
-| Branch: main, folder: / (root) | Nhánh main, thư mục gốc |
-| Save | Lưu |
-| Add file → Upload files | Thêm file → Tải file lên |
+## Nạp đề mới – 3 cách
+Mở `https://hungsttdh-gif.github.io/tao-de.html` trên máy tính:
+1. **Mở exams.json hiện có** (bước 1) để giữ các đề cũ.
+2. Thêm đề (bước 2) bằng một trong các cách:
+   - **Từ file Word:** chọn file `.docx`, công cụ tự nhận ra đề VSAT hay đề Tốt nghiệp và báo ngay câu nào thiếu đáp án. Hỗ trợ nhiều kiểu trình bày (xem thư mục `MAU`).
+   - **Nhập nhanh bằng văn bản:** bấm “Chèn mẫu”, thay nội dung bằng đề của thầy rồi bấm “Thêm đề này”. Không cần Word.
+   - **Tải file mẫu:** tải mẫu Word hoặc .txt, điền đề rồi nạp.
+3. Sửa tên đề và số phút nếu cần (bước 3). Đề VSAT nên có chữ “ĐỀ SỐ n” trong tên.
+4. Bấm **Tải exams.json**. Nếu máy đổi tên thành `exams (1).json` thì đổi lại đúng `exams.json`.
+5. Lên GitHub: **Add file → Upload files**, kéo `exams.json` mới vào, **Commit changes**. Sau 1–2 phút học sinh thấy đề mới.
 
-Mẹo: bấm chuột phải trên trang GitHub trong Chrome → **Dịch sang tiếng Việt** để xem giao diện bằng tiếng Việt.
+## Cú pháp nhập nhanh bằng văn bản
+```
+KIỂU: TOT NGHIEP        (hoặc VSAT)
+TÊN ĐỀ: Đề thi thử ... Đề số 2
+THỜI GIAN: 50
 
-## Đưa trang web lên GitHub (miễn phí)
-1. Đăng nhập https://github.com. Bấm dấu **+** ở góc trên bên phải → chọn **New repository** (Tạo kho mới).
-2. Ô **Repository name** (Tên kho) gõ đúng: `hungsttdh-gif.github.io`. Chọn **Public** (Công khai). Bấm **Create repository** (Tạo kho).
-3. Giải nén file zip trên máy. Ở trang kho vừa tạo, bấm dòng chữ **uploading an existing file** (tải lên file có sẵn). Kéo thả cả 5 file vào ô giữa màn hình. Cuộn xuống, bấm nút xanh **Commit changes** (Lưu thay đổi).
-4. Bấm **Settings** (Cài đặt) của kho → cột bên trái chọn **Pages**. Ở mục *Build and deployment*, phần *Source* chọn **Deploy from a branch**. Phần *Branch* chọn **main** và thư mục **/ (root)** → bấm **Save** (Lưu).
-5. Chờ 1–2 phút rồi tải lại trang. GitHub hiện dòng "Your site is live at …" (Trang web của bạn đã hoạt động tại …). Mở địa chỉ đó để thử, rồi gửi cho học sinh.
+# PHẦN I – TRẮC NGHIỆM
+Câu 1. Nội dung câu hỏi
+A. ...   B. ...   C. ...   D. ...   (mỗi phương án một dòng)
+Đáp án: B
+Giải thích: ...
 
-## Thêm hoặc đổi đề thi sau này
-1. Mở `https://hungsttdh-gif.github.io/tao-de.html` trên máy tính.
-2. Bấm **Mở exams.json hiện có** → chọn file `exams.json` đang dùng (tải từ kho GitHub về) để giữ các đề cũ.
-3. Bấm **Thêm đề dạng VSAT** hoặc **Thêm đề Tốt nghiệp** → chọn file Word đúng mẫu. Công cụ báo ngay câu nào thiếu đáp án.
-4. Bấm **Tải exams.json**.
-5. Vào kho trên GitHub → **Add file → Upload files** (Thêm file → Tải file lên) → kéo `exams.json` mới vào (trùng tên sẽ thay file cũ) → **Commit changes** (Lưu thay đổi). Sau 1–2 phút học sinh thấy đề mới.
+# ĐÚNG SAI
+Câu 1. Nội dung
+a) ...  b) ...  c) ...  d) ...      (mỗi ý một dòng)
+Đáp án: Đ S Đ S
 
-Muốn xóa một đề: mở `exams.json` bằng công cụ, bấm **Xóa** ở đề đó, tải lại và đưa lên GitHub.
+# GHÉP NỐI            (chỉ có ở đề VSAT)
+Câu 1. Nội dung
+1. ...  2. ...  3. ...  4. ...      (cột trái)
+A. ...  B. ...  C. ...  D. ...      (cột phải)
+Đáp án: 1-B 2-A 3-D 4-C
+
+# TRẢ LỜI NGẮN
+Câu 1. Nội dung
+Đáp án: 14,3
+```
+Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 
 ## Lưu ý
-- Điểm và lịch sử làm bài lưu trên máy từng học sinh. Khi đã nối bảng điểm, thầy vào menu **Giáo viên** để xem cả lớp.
-- Khi chưa nối bảng điểm: họ tên và số điện thoại chỉ nằm trên máy học sinh. Sau khi nối theo `HUONG_DAN_GIAO_VIEN.md`, kết quả và tiến độ làm bài được gửi về bảng Google Sheets riêng của thầy để thầy theo dõi.
-- Kho ở chế độ công khai nên ai cũng xem được nội dung đề trong `exams.json`.
+- Điểm lưu trên máy học sinh; khi đã nối bảng điểm theo `HUONG_DAN_GIAO_VIEN.md` thì thầy xem cả lớp ở mục **Giáo viên**.
+- Kho GitHub ở chế độ công khai nên ai cũng xem được nội dung đề trong `exams.json`.
