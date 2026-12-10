@@ -1,0 +1,99 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập chuyên đề Sinh học 11, 12</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--bd:#e2e6ef;--pr:#2457d6;--onpr:#fff;--ok:#12803c;--bad:#c0262d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#11151f;--card:#1a2030;--tx:#e8ebf3;--bd:#2d3548;--pr:#8fb0ff;--onpr:#11151f;--ok:#6fd694;--bad:#ff8d91;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:1.5rem}
+a{color:var(--pr)}
+.b{display:inline-block;margin:0 6px 8px 0;padding:10px 16px;border:2px solid var(--pr);border-radius:8px;background:none;color:var(--pr);font:600 1rem system-ui;cursor:pointer;text-decoration:none}
+.b.on{background:var(--pr);color:var(--onpr)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:12px 16px}
+summary{font-weight:700;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.o.d{border:2px solid var(--ok)}.o.s{border:2px solid var(--bad)}
+</style></head><body><main>
+<a href="index.html">Về trang làm đề</a>
+<h1>Ôn tập trước khi làm đề</h1>
+<p>Chọn lớp, mở chuyên đề, đọc kiến thức cốt lõi rồi tự kiểm tra.</p>
+<div id="nav"><button class="b" data-l="11">Lớp 11</button><button class="b" data-l="12">Lớp 12</button><a class="b" id="drive" target="_blank" rel="noopener">▶ Video bài học</a></div>
+<div id="list"></div>
+</main><script>
+// THẦY DÁN LINK THƯ MỤC GOOGLE DRIVE VÀO GIỮA HAI DẤU NHÁY:
+const DRIVE="https://drive.google.com/drive/folders/1B6fTjlexfwG0KltO1_uJM9AYE0ACxXFx";
+// Mỗi chuyên đề: [tên, "link video riêng (có thể để trống)", [ý chính], [[câu hỏi,[4 phương án],vị trí đúng 0-3,giải thích]]]
+const D={11:[
+["Trao đổi chất và năng lượng ở thực vật","",[
+"Rễ hấp thụ nước và khoáng chủ yếu qua lông hút. Mạch gỗ vận chuyển chủ yếu nước, khoáng từ rễ lên; mạch rây vận chuyển chất hữu cơ từ nơi tạo ra đến nơi dùng hoặc dự trữ.",
+"Thoát hơi nước tạo lực kéo phía trên, giúp làm mát lá và mở đường cho CO₂ đi vào.",
+"Pha sáng (màng thylakoid) tạo ATP, NADPH, O₂. Pha tối (chất nền lục lạp) dùng ATP, NADPH để cố định CO₂.",
+"Hô hấp hiếu khí gồm đường phân, oxi hoá pyruvic acid và chu trình Krebs, chuỗi truyền electron."],[
+["O₂ giải phóng trong quang hợp có nguồn gốc từ chất nào?",["CO₂","H₂O","Glucose","RuBP"],1,"O₂ sinh ra từ quang phân li nước ở pha sáng."],
+["Chất nhận CO₂ đầu tiên trong chu trình Calvin là",["PGA","AlPG","RuBP","PEP"],2,"RuBP (5C) nhận CO₂ tạo PGA."]]],
+["Trao đổi chất và năng lượng ở động vật","",[
+"Tiêu hoá biến thức ăn thành chất đơn giản để hấp thụ; ở người, ruột non là nơi hấp thụ chủ yếu.",
+"Các hình thức trao đổi khí: qua bề mặt cơ thể, ống khí, mang, phổi.",
+"Hệ tuần hoàn kín có máu chảy liên tục trong mạch; người có tuần hoàn kép.",
+"Miễn dịch gồm không đặc hiệu và đặc hiệu. Thận, gan, phổi góp phần giữ cân bằng nội môi."],[
+["Ở người, máu từ phổi trở về ngăn tim nào đầu tiên?",["Tâm nhĩ trái","Tâm nhĩ phải","Tâm thất trái","Tâm thất phải"],0,"Tĩnh mạch phổi đổ máu giàu O₂ về tâm nhĩ trái."],
+["Hormone nào làm giảm nồng độ glucose máu?",["Glucagon","Adrenaline","Thyroxine","Insulin"],3,"Insulin tăng đưa glucose vào tế bào và tổng hợp glycogen."]]],
+["Cảm ứng ở sinh vật","",[
+"Cảm ứng là phản ứng của sinh vật với kích thích. Thực vật có hướng động và ứng động.",
+"Cung phản xạ: thụ thể, đường cảm giác, trung ương, đường vận động, cơ quan đáp ứng.",
+"Phản xạ không điều kiện có tính bẩm sinh; phản xạ có điều kiện hình thành qua học tập."],[
+["Ngọn cây uốn về phía ánh sáng chủ yếu do hormone nào phân bố không đều?",["Ethylene","Auxin","Abscisic acid","Cytokinin"],1,"Auxin tập trung nhiều ở phía tối, làm phía này dài nhanh hơn."]]],
+["Sinh trưởng và phát triển","",[
+"Sinh trưởng là tăng kích thước, khối lượng; phát triển gồm sinh trưởng, phân hoá và phát sinh hình thái.",
+"Mô phân sinh đỉnh giúp cây dài ra; mô phân sinh bên giúp cây to ra.",
+"Động vật phát triển không qua biến thái, biến thái hoàn toàn hoặc không hoàn toàn."],[
+["Loài nào phát triển qua biến thái hoàn toàn?",["Châu chấu","Gián","Bướm","Gà"],2,"Bướm qua trứng, sâu, nhộng, bướm."]]],
+["Sinh sản ở sinh vật","",[
+"Sinh sản vô tính không có sự kết hợp giao tử, con thường giống mẹ.",
+"Sinh sản hữu tính có thụ tinh, tạo biến dị tổ hợp.",
+"Thực vật có hoa thụ tinh kép: tạo hợp tử 2n và nhân tam bội 3n."],[
+["Trong thụ tinh kép, nội nhũ phát triển từ tế bào có bộ NST",["n","2n","4n","3n"],3,"Một tinh tử (n) kết hợp nhân lưỡng bội (2n)."]]]
+],12:[
+["Di truyền phân tử","",[
+"DNA nhân đôi theo nguyên tắc bổ sung và bán bảo tồn.",
+"Phiên mã tạo RNA từ mạch khuôn; dịch mã tạo chuỗi polypeptide tại ribosome.",
+"Operon lac: khi có lactose, protein ức chế bị bất hoạt, các gene cấu trúc được phiên mã.",
+"Đột biến gene: thay thế, mất, thêm cặp nucleotide."],[
+["Codon mở đầu dịch mã trên mRNA là",["AUG","UAA","UAG","UGA"],0,"Ba codon còn lại là codon kết thúc."]]],
+["Di truyền nhiễm sắc thể","",[
+"Mendel: phân li và phân li độc lập. Các gene trên cùng một NST có xu hướng di truyền liên kết.",
+"Tần số hoán vị gene không vượt quá 50%.",
+"Đột biến cấu trúc: mất, lặp, đảo, chuyển đoạn. Đột biến số lượng: lệch bội, đa bội."],[
+["Loài có 2n = 24, thể ba có số NST trong tế bào sinh dưỡng là",["23","25","36","48"],1,"Thể ba: 2n + 1 = 25."]]],
+["Gene ngoài nhân, kiểu gene và môi trường","",[
+"Gene ở ti thể, lục lạp thường di truyền theo dòng mẹ.",
+"Kiểu hình là kết quả tương tác giữa kiểu gene và môi trường.",
+"Mức phản ứng do kiểu gene quy định. Thường biến không di truyền."],[
+["Yếu tố quy định mức phản ứng là",["Môi trường","Kiểu hình","Kiểu gene","Chế độ chăm sóc"],2,"Môi trường chỉ ảnh hưởng đến kiểu hình cụ thể trong giới hạn đó."]]],
+["Di truyền quần thể và di truyền người","",[
+"Quần thể cân bằng Hardy–Weinberg: p² AA + 2pq Aa + q² aa = 1.",
+"Tự thụ phấn làm giảm dị hợp, tăng đồng hợp.",
+"Phân tích phả hệ giúp xác định quy luật di truyền ở người."],[
+["Quần thể cân bằng có tần số allele A = 0,6. Tần số kiểu gene Aa là",["0,24","0,36","0,16","0,48"],3,"2 × 0,6 × 0,4 = 0,48."]]],
+["Tiến hoá","",[
+"Bằng chứng: hoá thạch, giải phẫu so sánh, tế bào và sinh học phân tử.",
+"Nhân tố tiến hoá: đột biến, di – nhập gene, chọn lọc tự nhiên, phiêu bạt di truyền, giao phối không ngẫu nhiên.",
+"Cách li sinh sản đánh dấu sự hình thành loài mới."],[
+["Nhân tố nào định hướng quá trình tiến hoá?",["Chọn lọc tự nhiên","Đột biến","Di – nhập gene","Phiêu bạt di truyền"],0,"Chọn lọc tự nhiên làm tần số allele thay đổi theo hướng thích nghi."]]],
+["Sinh thái học và môi trường","",[
+"Các cấp độ: cá thể, quần thể, quần xã, hệ sinh thái, sinh quyển.",
+"Năng lượng truyền một chiều, vật chất được tuần hoàn.",
+"Qua mỗi bậc dinh dưỡng, trung bình chỉ khoảng 10% năng lượng được chuyển lên bậc trên."],[
+["Quan hệ giữa vi khuẩn Rhizobium và cây họ Đậu là",["Hội sinh","Cộng sinh","Kí sinh","Cạnh tranh"],1,"Hai bên cùng có lợi và gắn bó chặt chẽ."]]]
+]};
+const $=i=>document.getElementById(i);
+function show(l){
+ document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ $('list').innerHTML=D[l].map(([t,v,y,q],i)=>`<details><summary>${i+1}. ${t}</summary><ul>${y.map(x=>`<li>${x}</li>`).join('')}</ul>${v?`<a class="b" href="${v}" target="_blank" rel="noopener">▶ Xem video chuyên đề</a>`:''}${q.map(([c,o,d,g])=>`<div data-d="${d}"><p><b>${c}</b></p>${o.map((x,j)=>`<button class="o" data-j="${j}">${'ABCD'[j]}. ${x}</button>`).join('')}<p hidden>${g}</p></div>`).join('')}</details>`).join('');
+}
+$('list').onclick=e=>{const b=e.target.closest('.o');if(!b)return;const q=b.parentNode,os=q.querySelectorAll('.o');
+ os.forEach(x=>x.classList.remove('s','d'));os[q.dataset.d].classList.add('d');
+ if(b.dataset.j!=q.dataset.d)b.classList.add('s');q.lastElementChild.hidden=false};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>location.hash=b.dataset.l);
+const go=()=>show(location.hash=='#12'?12:11);onhashchange=go;go();
+if(DRIVE)$('drive').href=DRIVE;else $('drive').onclick=()=>alert('Thầy đang cập nhật video bài học.');
+</script></body></html>
