@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng tài liệu theo chuyên đề</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--bd:#e2e6ef;--pr:#2457d6;--onpr:#fff;--ok:#12803c;--bad:#c0262d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#11151f;--card:#1a2030;--tx:#e8ebf3;--bd:#2d3548;--pr:#8fb0ff;--onpr:#11151f;--ok:#6fd694;--bad:#ff8d91;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:1.5rem}
+a{color:var(--pr)}
+.b{display:inline-block;margin:0 6px 8px 0;padding:10px 16px;border:2px solid var(--pr);border-radius:8px;background:none;color:var(--pr);font:600 1rem system-ui;cursor:pointer;text-decoration:none}
+.b.on{background:var(--pr);color:var(--onpr)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:12px 16px}
+summary{font-weight:700;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.o.d{border:2px solid var(--ok)}.o.s{border:2px solid var(--bad)}
+</style><style>input,select{width:100%;box-sizing:border-box;padding:9px;margin:4px 0 12px;font:inherit}</style></head><body><main>
+<h1>Đăng tài liệu theo chuyên đề</h1>
+<p id="st">Đang nạp danh sách tài liệu…</p>
+<label>Mở tailieu.json có sẵn (nếu chưa nạp được)<input type="file" id="f" accept=".json"></label>
+<label>Lớp<select id="l"><option>10</option><option>11</option><option>12</option></select></label>
+<label>Chuyên đề<select id="t"></select></label>
+<label>Tên tài liệu<input id="n" placeholder="VD: Phiếu ôn tập số 1"></label>
+<label>Link tài liệu (Google Drive)<input id="u" placeholder="https://drive.google.com/..."></label>
+<button class="b" id="add">Thêm tài liệu</button><button class="b on" id="save">Tải tailieu.json</button>
+<div id="list"></div></main>
+<script src="noidung.js"></script>
+<script>
+const $=i=>document.getElementById(i);let T=[],ok=false;
+const topics=()=>$('t').replaceChildren(...D[$('l').value].map(c=>new Option(c[0])));
+function draw(){$('list').replaceChildren(...T.map((d,i)=>{const p=document.createElement('p'),b=document.createElement('button');p.textContent=`Lớp ${d.l}, ${d.t}: ${d.n} `;b.textContent='Xoá';b.onclick=()=>{T.splice(i,1);draw()};p.append(b);return p}))}
+function load(a){T=a.concat(ok?[]:T);ok=true;$('st').textContent=`Đã nạp ${a.length} tài liệu có sẵn.`;draw()}
+fetch('tailieu.json?v='+Date.now()).then(r=>r.json()).then(load).catch(()=>$('st').textContent='Chưa nạp được. Hãy chọn file tailieu.json trước khi thêm.');
+$('f').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());ok=false;T=[];load(a)}catch(x){alert('File không đúng định dạng.')}};
+$('l').onchange=topics;topics();
+$('add').onclick=()=>{const n=$('n').value.trim(),u=$('u').value.trim();if(!n||!u.startsWith('https://'))return alert('Nhập tên tài liệu và link bắt đầu bằng https://');T.push({l:+$('l').value,t:$('t').value,n,u});$('n').value=$('u').value='';draw()};
+$('save').onclick=()=>{if(!ok&&!confirm('Chưa nạp danh sách cũ, file mới có thể làm mất tài liệu đã đăng. Vẫn tải?'))return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(T,null,1)],{type:'application/json'}));a.download='tailieu.json';a.click()};
+</script></body></html>

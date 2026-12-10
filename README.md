@@ -63,3 +63,8 @@ Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 ## Lưu ý
 - Điểm lưu trên máy học sinh; khi đã nối bảng điểm theo `HUONG_DAN_GIAO_VIEN.md` thì thầy xem cả lớp ở mục **Giáo viên**.
 - Kho GitHub ở chế độ công khai nên ai cũng xem được nội dung đề trong `exams.json`.
+
+## Ôn tập và tài liệu theo chuyên đề
+- `ontap.html` (trang ôn tập lớp 10, 11, 12), `noidung.js` (nội dung chuyên đề), `tailieu.json` (danh sách tài liệu).
+- Đăng tài liệu: mở `quanly-tailieu.html` → thêm tên và link Drive → **Tải tailieu.json** → tải file này lên GitHub.
+- Khi cập nhật web lần sau, không chép đè `tailieu.json` đã có tài liệu.
