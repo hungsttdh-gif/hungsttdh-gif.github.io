@@ -4,7 +4,6 @@ Trang web: https://hungsttdh-gif.github.io/
 
 ## Các file / thư mục
 - `index.html` – trang web cho học sinh (banner tím hồng có ảnh Thầy Hùng, dễ dùng trên điện thoại).
-- `HINH/` – ảnh dùng cho banner (`thay-hung.jpg`, `dna-ligase.jpg`). Nhớ tải cả thư mục này lên GitHub.
 - `exams.json` – kho đề.
 - `tao-de.html` – công cụ của thầy để tạo `exams.json` (nạp file Word hoặc gõ văn bản).
 - `MAU/` – các file mẫu: 2 mẫu đề Tốt nghiệp, 2 mẫu đề VSAT, 1 mẫu đề có bài đọc (Word) và 2 mẫu nhập nhanh (.txt).
