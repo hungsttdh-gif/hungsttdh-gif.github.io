@@ -3,7 +3,8 @@
 Trang web: https://hungsttdh-gif.github.io/
 
 ## Các file / thư mục
-- `index.html` – trang web cho học sinh (giao diện mới, dễ dùng trên điện thoại).
+- `index.html` – trang web cho học sinh (banner tím hồng có ảnh Thầy Hùng, dễ dùng trên điện thoại).
+- `HINH/` – ảnh dùng cho banner (`thay-hung.jpg`, `dna-ligase.jpg`). Nhớ tải cả thư mục này lên GitHub.
 - `exams.json` – kho đề.
 - `tao-de.html` – công cụ của thầy để tạo `exams.json` (nạp file Word hoặc gõ văn bản).
 - `MAU/` – các file mẫu: 2 mẫu đề Tốt nghiệp, 2 mẫu đề VSAT, 1 mẫu đề có bài đọc (Word) và 2 mẫu nhập nhanh (.txt).
@@ -64,7 +65,12 @@ Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 - Điểm lưu trên máy học sinh; khi đã nối bảng điểm theo `HUONG_DAN_GIAO_VIEN.md` thì thầy xem cả lớp ở mục **Giáo viên**.
 - Kho GitHub ở chế độ công khai nên ai cũng xem được nội dung đề trong `exams.json`.
 
-## Ôn tập và tài liệu theo chuyên đề
-- `ontap.html` (trang ôn tập lớp 10, 11, 12), `noidung.js` (nội dung chuyên đề), `tailieu.json` (danh sách tài liệu).
-- Đăng tài liệu: mở `quanly-tailieu.html` → thêm tên và link Drive → **Tải tailieu.json** → tải file này lên GitHub.
-- Khi cập nhật web lần sau, không chép đè `tailieu.json` đã có tài liệu.
+## Ôn tập và tài liệu theo chuyên đề (đăng bằng file PDF)
+- `ontap.html` (trang ôn tập lớp 10, 11, 12), `noidung.js` (nội dung chuyên đề), `tailieu.json` (danh sách tài liệu), thư mục `TAILIEU/` (các file PDF).
+- Đăng tài liệu: mở `https://hungsttdh-gif.github.io/quanly-tailieu.html` trên máy tính, làm 4 bước giống công cụ tạo đề:
+  1. Tự nạp `tailieu.json` hiện có (hoặc bấm mở file nếu báo chưa nạp được).
+  2. Chọn **Lớp**, **Chuyên đề**, rồi chọn (hoặc kéo thả) **file PDF** (mỗi file tối đa 25 MB, chọn được nhiều file).
+  3. Kiểm tra, sửa tên tài liệu, xoá nếu nhầm.
+  4. Bấm **Tải gói tailieu.zip**, giải nén, rồi trên GitHub: **Add file → Upload files**, kéo `tailieu.json` và thư mục `TAILIEU` vào → **Commit changes**.
+- Các tài liệu cũ đăng bằng link Google Drive vẫn hiển thị bình thường (nhãn “Link cũ”), thầy có thể xoá hoặc đăng lại bằng PDF.
+- Khi cập nhật web lần sau, không chép đè `tailieu.json` và thư mục `TAILIEU` đã có tài liệu.
