@@ -25,7 +25,8 @@ const DRIVE="https://drive.google.com/drive/folders/1B6fTjlexfwG0KltO1_uJM9AYE0A
 const $=i=>document.getElementById(i);
 let T=[];
 const esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function docs(l,t){const a=T.filter(d=>d.l==l&&d.t==t);return `<p><b>Tài liệu</b><br>${a.length?a.map(d=>`<a class="b" href="${esc(d.u)}" target="_blank" rel="noopener">${/\.pdf$/i.test(d.u)?'📕':'📄'} ${esc(d.n)}</a>`).join(''):'Thầy đang cập nhật.'}</p>`}
+function ic(u){return /\.pdf$/i.test(u)?['📕','PDF']:/\.docx?$/i.test(u)?['📘','Word']:['📄','Link']}
+function docs(l,t){const a=T.filter(d=>d.l==l&&d.t==t);return `<p><b>Tài liệu</b></p>${a.length?`<ul>${a.map(d=>{const[i,k]=ic(d.u),w=k==='Word'?' download':'';return `<li>${i} <a href="${esc(d.u)}" target="_blank" rel="noopener"${w}>${esc(d.n)}</a> <small style="opacity:.7">(${k==='Word'?'tải file Word':k==='PDF'?'file PDF':'liên kết'})</small></li>`}).join('')}</ul>`:'<ul><li>Thầy đang cập nhật.</li></ul>'}`}
 function show(l){
  document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
  $('list').innerHTML=D[l].map(([t,v,y,q],i)=>`<details><summary>${i+1}. ${t}</summary><ul>${y.map(x=>`<li>${x}</li>`).join('')}</ul>${docs(l,t)}${v?`<a class="b" href="${v}" target="_blank" rel="noopener">▶ Xem video chuyên đề</a>`:''}${q.map(([c,o,d,g])=>`<div data-d="${d}"><p><b>${c}</b></p>${o.map((x,j)=>`<button class="o" data-j="${j}">${'ABCD'[j]}. ${x}</button>`).join('')}<p hidden>${g}</p></div>`).join('')}</details>`).join('');
