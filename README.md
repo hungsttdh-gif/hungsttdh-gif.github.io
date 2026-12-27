@@ -30,9 +30,16 @@ Mở `https://hungsttdh-gif.github.io/tao-de.html` trên máy tính:
 ## Đề có bài đọc (câu chùm)
 Trong file Word, đặt dòng hướng dẫn dạng **“Đọc nội dung sau và trả lời các câu hỏi từ 10 đến 12.”** ngay trước bài đọc (văn bản, bảng, hình ảnh), rồi tới Câu 10, 11, 12. Trang web tự hiện bài đọc cạnh các câu 10–12 (máy tính: bài đọc bên trái, câu hỏi bên phải; điện thoại: bài đọc ở trên). Xem file `MAU/MAU_DE_VSAT_BAI_DOC.docx`.
 
+## Đề thi Học kì 1 và Học kì 2 lớp 12 (2 nút mới)
+Trang chủ có thêm hai nút **📝 Đề thi HK1 lớp 12** và **📝 Đề thi HK2 lớp 12** (cũng có trên thanh menu); mỗi nút dẫn tới một mục riêng chứa các đề tương ứng. Đề HK dùng cùng cấu trúc 3 phần như đề Tốt nghiệp (thang 10 điểm).
+- **Cách 1 – nạp trực tiếp trên web** (khi thầy đăng nhập quyền chỉnh sửa): ở khung “Nạp đề thi” bấm **Nạp đề thi HK1 lớp 12** hoặc **Nạp đề thi HK2 lớp 12**, chọn file Word.
+- **Cách 2 – dùng `tao-de.html`:** nạp file Word như bình thường; ở Bước 3, cột **Mục** của mỗi đề chọn “Đề thi HK1 lớp 12” hoặc “Đề thi HK2 lớp 12” → **Tải exams.json** → tải lên GitHub.
+- Đề không chọn mục HK vẫn nằm ở mục “Thi thử Tốt nghiệp” như cũ. Các đề đã có trong `exams.json` không bị ảnh hưởng.
+- Khi cập nhật: tải lên `index.html`, `tao-de.html`, `README.md` mới. **Không cần thay `exams.json`** (chỉ thay khi đã nạp đề HK mới bằng Cách 2).
+
 ## Cú pháp nhập nhanh bằng văn bản
 ```
-KIỂU: TOT NGHIEP        (hoặc VSAT)
+KIỂU: TOT NGHIEP        (hoặc VSAT; đề HK chọn mục ở Bước 3)
 TÊN ĐỀ: Đề thi thử ... Đề số 2
 THỜI GIAN: 50
 
@@ -66,10 +73,15 @@ Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 
 ## Ôn tập và tài liệu theo chuyên đề (đăng bằng file PDF)
 - `ontap.html` (trang ôn tập lớp 10, 11, 12), `noidung.js` (nội dung chuyên đề), `tailieu.json` (danh sách tài liệu), thư mục `TAILIEU/` (các file PDF).
-- Đăng tài liệu: mở `https://hungsttdh-gif.github.io/quanly-tailieu.html` trên máy tính, làm 4 bước giống công cụ tạo đề:
+- Đăng tài liệu: mở `https://hungsttdh-gif.github.io/quanly-tailieu.html` trên máy tính, làm 4 bước:
   1. Tự nạp `tailieu.json` hiện có (hoặc bấm mở file nếu báo chưa nạp được).
-  2. Chọn **Lớp**, **Chuyên đề**, rồi chọn (hoặc kéo thả) **file PDF** (mỗi file tối đa 25 MB, chọn được nhiều file).
+  2. Chọn **Lớp**, **Chuyên đề**, rồi chọn (hoặc kéo thả) **file Word (.docx) hoặc PDF** (mỗi file tối đa 25 MB, chọn được nhiều file).
   3. Kiểm tra, sửa tên tài liệu, xoá nếu nhầm.
-  4. Bấm **Tải gói tailieu.zip**, giải nén, rồi trên GitHub: **Add file → Upload files**, kéo `tailieu.json` và thư mục `TAILIEU` vào → **Commit changes**.
+  4. **Cách 1 (nhanh):** dán mã token GitHub (làm một lần, có hướng dẫn ngay trên trang) rồi bấm **Đăng lên GitHub**. **Cách 2:** bấm **Tải gói tailieu.zip**, giải nén, vào GitHub **Add file → Upload files**, kéo `tailieu.json` và thư mục `TAILIEU` vào → **Commit changes**.
+- Trang cần có đủ `noidung.js` cùng thư mục với `ontap.html` và `quanly-tailieu.html`.
 - Các tài liệu cũ đăng bằng link Google Drive vẫn hiển thị bình thường (nhãn “Link cũ”), thầy có thể xoá hoặc đăng lại bằng PDF.
 - Khi cập nhật web lần sau, không chép đè `tailieu.json` và thư mục `TAILIEU` đã có tài liệu.
+
+## Bài giảng video
+- `bai-giang.html`, `video.json`, thư mục `VIDEO/`. Cách dùng xem `HUONG_DAN_VIDEO.md`.
+- Khi cập nhật web lần sau, không chép đè `video.json`, `VIDEO/` và 2 dòng URL_DA, KHOA đã điền.

@@ -85,7 +85,14 @@ function hien(b){
   $("duongdan").textContent = b ? `Sinh học ${b.lop} / Chủ đề ${b.chu_de} / Bài ${b.so_bai}` : "";
   if(!b) return;
   let v = null;
-  if(b.video_path){
+  if(b.url){
+    v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.preload = "metadata";
+    v.onerror = () => bao("Không mở được video. Kiểm tra tên file trong thư mục VIDEO.");
+    v.src = b.url;
+    $("man").replaceChildren(v);
+    $("tai").href = b.url; $("tai").download = ""; $("tai").hidden = false;
+  } else if(b.video_path){
     const kho = sb.storage.from("video");
     v = document.createElement("video");
     v.controls = true; v.playsInline = true; v.preload = "metadata";
@@ -118,7 +125,11 @@ function khungYT(id, giay){
 }
 
 async function nap(){
-  if(!sb){ ds = MAU; bao("Đang xem bản mẫu. Hãy điền URL_DA và KHOA để dùng thật."); }
+  if(!sb){
+    // Chưa nối Supabase: đọc danh sách trong video.json
+    const j = await fetch("video.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+    ds = j.length ? j.map(b=>({...b, muc:tachMuc((b.muc||[]).join("\n"))})) : MAU;
+  }
   else {
     const {data,error} = await sb.from("bai_giang").select("*").order("lop").order("created_at");
     if(error) return bao("Không tải được danh sách: " + error.message);
