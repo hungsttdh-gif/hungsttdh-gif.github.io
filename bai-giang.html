@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinh học cùng Hùng | Bài giảng video</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fafafa;color:#111;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:12px}
+header{background:linear-gradient(120deg,#7c3aed,#d946ef 65%,#ec4899);color:#fff;border-radius:12px;padding:20px}
+header h1{margin:0 0 12px;font-size:1.6rem}header p{margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.man{aspect-ratio:16/9;background:#252525;color:#fff;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.man video,.man iframe{width:100%;height:100%;border:0}
+input,select,textarea,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #ccd}
+button{background:#7c3aed;color:#fff;border:0;cursor:pointer}
+button:disabled{opacity:.5}
+.muc button{display:block;width:100%;text-align:left;background:#f2f2f2;color:#111;margin-bottom:8px}
+.muc button.on{background:#f1e4ff;color:#7c3aed;font-weight:600}
+form{display:grid;gap:10px;max-width:560px;margin-top:24px}
+a{color:#7c3aed}#tb{color:#a12;min-height:1.5em}
+.tren{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;background:linear-gradient(90deg,#7c3aed,#a855f7 55%,#ec4899)}
+.tren b{flex:1;color:#fff}.tren a{color:#fff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="tren"><b>🧬 THẦY ĐỖ HÙNG</b><a href="index.html">Trang chủ</a><a href="ontap.html#10">Ôn tập 10</a><a href="ontap.html#11">Ôn tập 11</a><a href="ontap.html#12">Ôn tập 12</a></nav>
+<main>
+<header><h1>SINH HỌC CÙNG HÙNG</h1><p id="duongdan"></p></header>
+<div class="bar"><select id="chon" aria-label="Chọn bài giảng"></select></div>
+<h2 id="ten"></h2>
+<div class="grid">
+  <div>
+    <div class="man" id="man">VIDEO BÀI GIẢNG</div>
+    <p><a id="tai" hidden>Tải video về</a> <button id="xoa" hidden>Xoá bài này</button></p>
+  </div>
+  <nav class="muc"><h3>NỘI DUNG BÀI HỌC</h3><div id="muc"></div></nav>
+</div>
+<p id="tb" role="status"></p>
+
+<form id="dangnhap">
+  <h3>Giáo viên đăng nhập</h3>
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="mk" type="password" placeholder="Mật khẩu" required>
+  <button>Đăng nhập</button>
+</form>
+
+<form id="dang" hidden>
+  <h3>Tải bài giảng lên</h3>
+  <select id="lop"><option>10</option><option selected>11</option><option>12</option></select>
+  <input id="chude" placeholder="Chủ đề (ví dụ: 1)" required>
+  <input id="sobai" placeholder="Bài số (ví dụ: 5)" required>
+  <input id="tenbai" placeholder="Tên bài" required>
+  <textarea id="ds" rows="5" placeholder="Mỗi dòng một mục, kèm mốc thời gian:&#10;00:00 Khái quát&#10;02:30 Các hình thức hô hấp"></textarea>
+  <label>Video MP4 (tối đa 50 MB)<br><input id="file" type="file" accept="video/mp4"></label>
+  <input id="yt" placeholder="Hoặc link YouTube (cho video lớn hơn 50 MB)">
+  <button id="nut">Đăng bài giảng</button>
+  <button type="button" id="thoat">Đăng xuất</button>
+</form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ===== ĐIỀN 2 DÒNG NÀY (xem HUONG_DAN.md) =====
+const URL_DA = "";
+const KHOA = ""; // khoá anon / publishable, KHÔNG dùng khoá service_role
+
+const $ = id => document.getElementById(id);
+const sb = URL_DA && KHOA && window.supabase ? supabase.createClient(URL_DA, KHOA) : null;
+const MAU = [{lop:11,chu_de:"1",so_bai:"5",ten_bai:"Hô hấp ở động vật",
+  muc:["Khái quát","Các hình thức hô hấp","Bề mặt trao đổi khí","Luyện tập","Tổng kết"].map(t=>({ten:t,giay:0}))}];
+let ds = [], bai = null, user = null;
+const bao = t => $("tb").textContent = t;
+
+function hien(b){
+  bai = b;
+  $("man").textContent = "VIDEO BÀI GIẢNG";
+  $("tai").hidden = $("xoa").hidden = true;
+  $("muc").textContent = "";
+  $("ten").textContent = b ? `Bài ${b.so_bai}. ${b.ten_bai}` : "Chưa có bài giảng";
+  $("duongdan").textContent = b ? `Sinh học ${b.lop} / Chủ đề ${b.chu_de} / Bài ${b.so_bai}` : "";
+  if(!b) return;
+  let v = null;
+  if(b.video_path){
+    const kho = sb.storage.from("video");
+    v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.preload = "metadata";
+    v.src = kho.getPublicUrl(b.video_path).data.publicUrl;
+    $("man").replaceChildren(v);
+    $("tai").href = kho.getPublicUrl(b.video_path,{download:true}).data.publicUrl;
+    $("tai").hidden = false;
+  } else if(b.youtube_id){
+    khungYT(b.youtube_id, 0);
+  }
+  b.muc.forEach((m,i)=>{
+    const n = document.createElement("button");
+    n.textContent = `${i+1}. ${m.ten}`;
+    if(!i) n.className = "on";
+    n.onclick = () => {
+      $("muc").querySelectorAll("button").forEach(x=>x.className = x===n ? "on" : "");
+      if(v){ v.currentTime = m.giay; v.play(); }
+      else if(b.youtube_id) khungYT(b.youtube_id, m.giay);
+    };
+    $("muc").append(n);
+  });
+  $("xoa").hidden = !(user && b.nguoi_dang === user.id);
+}
+
+function khungYT(id, giay){
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube.com/embed/${id}?start=${giay}`;
+  f.allow = "autoplay; fullscreen"; f.title = "Video bài giảng";
+  $("man").replaceChildren(f);
+}
+
+async function nap(){
+  if(!sb){ ds = MAU; bao("Đang xem bản mẫu. Hãy điền URL_DA và KHOA để dùng thật."); }
+  else {
+    const {data,error} = await sb.from("bai_giang").select("*").order("lop").order("created_at");
+    if(error) return bao("Không tải được danh sách: " + error.message);
+    ds = data;
+  }
+  $("chon").replaceChildren(...ds.map((b,i)=>new Option(`Lớp ${b.lop} - Bài ${b.so_bai}. ${b.ten_bai}`, i)));
+  hien(ds[0]);
+}
+$("chon").onchange = e => hien(ds[e.target.value]);
+
+// "02:30 Tên mục" -> {giay:150, ten:"Tên mục"}
+const tachMuc = s => s.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{
+  const k = x.match(/^(\d+):(\d{2})\s+(.+)$/);
+  return k ? {giay:+k[1]*60 + +k[2], ten:k[3]} : {giay:0, ten:x};
+});
+
+$("dangnhap").onsubmit = async e => {
+  e.preventDefault();
+  if(!sb) return bao("Chưa cấu hình Supabase.");
+  const {error} = await sb.auth.signInWithPassword({email:$("email").value, password:$("mk").value});
+  bao(error ? "Sai email hoặc mật khẩu, hoặc mất kết nối." : "");
+};
+$("thoat").onclick = () => sb.auth.signOut();
+
+$("dang").onsubmit = async e => {
+  e.preventDefault();
+  const f = $("file").files[0], link = $("yt").value.trim();
+  const yt = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
+  if(!f && !yt) return bao("Hãy chọn file MP4 hoặc dán link YouTube hợp lệ.");
+  if(f && f.size > 50*1024*1024) return bao("File lớn hơn 50 MB. Hãy nén lại hoặc dùng YouTube.");
+  $("nut").disabled = true; bao("Đang tải lên, xin đừng đóng trang...");
+  try{
+    let path = null;
+    if(f){
+      path = `${Date.now()}.mp4`;
+      const {error} = await sb.storage.from("video").upload(path, f, {contentType:"video/mp4"});
+      if(error) throw error;
+    }
+    const {error} = await sb.from("bai_giang").insert({lop:+$("lop").value, chu_de:$("chude").value,
+      so_bai:$("sobai").value, ten_bai:$("tenbai").value, muc:tachMuc($("ds").value),
+      video_path:path, youtube_id:path ? null : yt});
+    if(error){ if(path) await sb.storage.from("video").remove([path]); throw error; }
+    e.target.reset(); await nap(); bao("Đã đăng bài giảng.");
+  }catch(err){ bao("Không đăng được: " + err.message); }
+  $("nut").disabled = false;
+};
+
+$("xoa").onclick = async () => {
+  if($("xoa").textContent !== "Bấm lần nữa để xoá") return $("xoa").textContent = "Bấm lần nữa để xoá";
+  $("xoa").textContent = "Xoá bài này";
+  const {error} = await sb.from("bai_giang").delete().eq("id", bai.id);
+  if(error) return bao("Không xoá được: " + error.message);
+  if(bai.video_path) await sb.storage.from("video").remove([bai.video_path]);
+  await nap(); bao("Đã xoá.");
+};
+
+sb?.auth.onAuthStateChange((_, s) => {
+  user = s?.user || null;
+  $("dangnhap").hidden = !!user; $("dang").hidden = !user;
+  if(bai) $("xoa").hidden = user?.id !== bai.nguoi_dang;
+});
+nap();
+</script>
+</body>
+</html>
