@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video bài giảng – Sinh học cùng Hùng</title>
+<style>
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:#faf7ff;color:#1f1235}main{max-width:900px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#4c1d95,#a21caf,#db2777);color:#fff;border-radius:18px;padding:22px}header a{color:#fff}h1{margin:0;font-size:26px}
+.c{background:#fff;border:1px solid #e9d5ff;border-radius:14px;padding:14px;margin:14px 0}.p{aspect-ratio:16/9;width:100%;border:0;border-radius:10px;background:#000}
+button,input,select{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid #d8b4fe;max-width:100%}button{cursor:pointer;background:#fff;color:#6b21a8}button.on,#up{background:#7e22ce;color:#fff}
+label{display:block;margin:10px 0}label input,label select{display:block;width:100%;box-sizing:border-box}#msg{font-weight:600}
+</style></head><body><main>
+<header><h1>🎬 Sinh học cùng Hùng</h1><div>Video bài giảng của Thầy Đỗ Hùng · <a href="index.html">Trang làm đề</a> · <a href="ontap.html">Ôn tập chuyên đề</a></div></header>
+<p id="nav"><button data-l="10">Lớp 10</button> <button data-l="11">Lớp 11</button> <button data-l="12">Lớp 12</button></p>
+<div id="list"></div>
+<details class="c"><summary><b>Dành cho giáo viên: đăng video</b></summary>
+<label>Kho GitHub<input id="repo" value="hungsttdh-gif/hungsttdh-gif.github.io"></label><label>Nhánh<input id="br" value="main"></label>
+<label>Mã token GitHub (giống trang đăng tài liệu)<input id="tok" type="password"></label>
+<label>Lớp<select id="lop"><option>10</option><option selected>11</option><option>12</option></select></label>
+<label>Bài học<input id="bai" placeholder="VD: Bài 5. …"></label><label>Tên video<input id="ten"></label>
+<label>Cách 1: dán link YouTube (nên dùng cho video dài)<input id="link" placeholder="https://youtu.be/…"></label>
+<label>Cách 2: chọn file MP4 (tối đa 25 MB)<input id="file" type="file" accept="video/mp4"></label>
+<button id="up">Đăng video</button> <span id="msg" role="status"></span>
+<p><a href="quanly-tailieu.html">Đăng tài liệu</a> · <a href="tao-de.html">Tạo đề</a> · <a href="https://drive.google.com/drive/folders/1B6fTjlexfwG0KltO1_uJM9AYE0ACxXFx" target="_blank" rel="noopener">Thư mục video cũ trên Drive</a></p></details>
+</main><script>
+const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let V=[],L=11;
+const yt=u=>(String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)||[])[1];
+function show(){document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
+ const a=V.filter(v=>+v.l===L);
+ $('list').innerHTML=a.length?a.map(v=>{const y=yt(v.u);return `<div class="c"><b>${esc(v.b)}${v.b?' – ':''}${esc(v.n)}</b>${y?`<iframe class="p" src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen loading="lazy" title="${esc(v.n)}"></iframe>`:`<video class="p" controls preload="metadata" playsinline src="${esc(v.u)}"></video>`}</div>`}).join(''):'<p>Thầy đang cập nhật video cho lớp này.</p>'}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>location.hash=b.dataset.l);
+const go=()=>{const h=+location.hash.slice(1);L=[10,11,12].includes(h)?h:11;$('lop').value=L;show()};onhashchange=go;go();
+fetch('video.json?v='+Date.now()).then(r=>r.ok?r.json():[]).then(a=>{V=a;show()}).catch(()=>{});
+try{const s=JSON.parse(localStorage.getItem('ghcfg'))||{};for(const k of ['repo','br','tok'])if(s[k])$(k).value=s[k]}catch(e){}
+const enc=buf=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]||'');r.onerror=no;r.readAsDataURL(new Blob([buf]))});
+$('up').onclick=async()=>{const say=t=>$('msg').textContent=t,repo=$('repo').value.trim(),br=$('br').value.trim()||'main',tok=$('tok').value.trim(),
+ f=$('file').files[0],n=$('ten').value.trim(),b=$('bai').value.trim(),link=$('link').value.trim();
+ if(!tok||!n)return say('Cần nhập mã token và tên video.');
+ if(!link===!f)return say('Chọn đúng một cách: link YouTube hoặc file MP4.');
+ if(link&&!yt(link))return say('Link YouTube chưa đúng.');
+ if(f&&(!/\.mp4$/i.test(f.name)||f.size>25*1048576))return say('Chỉ nhận MP4 tối đa 25 MB. Video lớn hơn hãy đưa lên YouTube.');
+ const api=(p,o={})=>fetch(`https://api.github.com/repos/${repo}/contents/${p}${o.method?'':'?ref='+encodeURIComponent(br)}`,{...o,cache:'no-store',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}});
+ const put=async(p,content,sha)=>{const r=await api(p,{method:'PUT',body:JSON.stringify({message:'Đăng video: '+n,content,sha,branch:br})});if(!r.ok)throw Error('GitHub báo lỗi '+r.status)};
+ $('up').disabled=true;
+ try{say('Đang đọc danh sách…');const g=await api('video.json');let list=[],sha;
+  if(g.ok){const j=await g.json();sha=j.sha;list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
+  else if(g.status!==404)throw Error('Không đọc được kho, mã lỗi '+g.status+'. Kiểm tra token và tên kho.');
+  let u=link;if(f){say('Đang tải video lên, đừng đóng trang…');u='video/lop'+$('lop').value+'-'+Date.now()+'.mp4';await put(u,await enc(f))}
+  list.push({l:+$('lop').value,b,n,u});
+  await put('video.json',await enc(new TextEncoder().encode(JSON.stringify(list,null,1))),sha);
+  try{localStorage.setItem('ghcfg',JSON.stringify({repo,br,tok}))}catch(e){}
+  V=list;L=+$('lop').value;show();$('link').value=$('file').value=$('ten').value='';say('✔ Đã đăng. Học sinh xem được sau vài phút.');
+ }catch(e){say('✘ '+e.message)}$('up').disabled=false};
+</script></body></html>

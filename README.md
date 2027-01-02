@@ -82,6 +82,6 @@ Chỉ số dưới/trên viết `CO_{2}`, `x^{2}`.
 - Các tài liệu cũ đăng bằng link Google Drive vẫn hiển thị bình thường (nhãn “Link cũ”), thầy có thể xoá hoặc đăng lại bằng PDF.
 - Khi cập nhật web lần sau, không chép đè `tailieu.json` và thư mục `TAILIEU` đã có tài liệu.
 
-## Bài giảng video
-- `bai-giang.html`, `video.json`, thư mục `VIDEO/`. Cách dùng xem `HUONG_DAN_VIDEO.md`.
-- Khi cập nhật web lần sau, không chép đè `video.json`, `VIDEO/` và 2 dòng URL_DA, KHOA đã điền.
+## Video bài giảng
+- `video.html`: trang xem video theo lớp; `video.json` và thư mục `video/` được tạo tự động khi đăng video đầu tiên (không cần tải lên trước, không chép đè về sau).
+- Đăng: mở `video.html` → “Dành cho giáo viên” → nhập token GitHub → dán link YouTube hoặc chọn MP4 tối đa 25 MB.
